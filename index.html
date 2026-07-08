@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroTrends · Neuroscience Literature Dashboard</title>
+  <meta name="description"
+    content="Publishing trends in neuroscience across the 15 most reputable biology journals — keywords, diseases, therapeutics and topics, sortable by journal. Data from PubMed." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 6c-4 0-6 2.5-6 5 0 .6.1 1.2.3 1.7C15 14 13 16.5 13 19.5c0 1.4.4 2.7 1.2 3.8-1.6 1.2-2.7 3.1-2.7 5.4 0 3.6 2.7 6.3 6.2 6.3 1 0 2-.2 2.8-.7.6 2.2 2.4 3.7 5.5 3.7"
+            fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 6c4 0 6 2.5 6 5 0 .6-.1 1.2-.3 1.7C33 14 35 16.5 35 19.5c0 1.4-.4 2.7-1.2 3.8 1.6 1.2 2.7 3.1 2.7 5.4 0 3.6-2.7 6.3-6.2 6.3-1 0-2-.2-2.8-.7C26.9 41.5 25.1 43 22 43"
+            fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+          <circle cx="24" cy="24" r="2.3" fill="currentColor"/>
+        </svg>
+        <div>
+          <h1>NeuroTrends</h1>
+          <p class="tagline">Publishing trends across neuroscience &amp; biology's flagship journals</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <a class="ghlink" href="https://github.com/" target="_blank" rel="noopener" title="View source on GitHub">
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>Source</span>
+        </a>
+        <button id="themeToggle" class="icon-btn" title="Toggle light / dark" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="app" aria-busy="true">
+
+    <!-- Controls -->
+    <section class="controls card">
+      <div class="control">
+        <label for="journalSelect">Journal filter</label>
+        <select id="journalSelect" aria-label="Filter by journal">
+          <option value="__ALL__">All 15 journals</option>
+        </select>
+      </div>
+      <div class="control period">
+        <span class="control-label">Coverage</span>
+        <span id="periodLabel" class="period-value">—</span>
+      </div>
+      <p class="source-note" id="sourceNote">Loading data…</p>
+    </section>
+
+    <!-- Stat cards -->
+    <section class="stats" id="statCards" aria-label="Summary statistics"></section>
+
+    <!-- Publication volume -->
+    <section class="card chart-card">
+      <div class="card-head">
+        <h2>Publication volume over time</h2>
+        <p class="sub" id="volumeSub">Indexed articles per year</p>
+      </div>
+      <div class="chart-box"><canvas id="volumeChart"></canvas></div>
+    </section>
+
+    <!-- Journal comparison -->
+    <section class="card chart-card">
+      <div class="card-head">
+        <h2>Compare journals</h2>
+        <p class="sub">Total indexed articles per journal — click a bar to filter the dashboard by that journal.</p>
+      </div>
+      <div class="chart-box tall"><canvas id="journalChart"></canvas></div>
+    </section>
+
+    <!-- Category explorer -->
+    <section class="card chart-card">
+      <div class="card-head">
+        <h2>What the field is studying</h2>
+        <p class="sub" id="categorySub">Mentions in titles &amp; abstracts</p>
+      </div>
+      <div class="tabs" id="categoryTabs" role="tablist"></div>
+      <div class="split">
+        <div class="chart-box tall"><canvas id="termChart"></canvas></div>
+        <div class="chart-box tall"><canvas id="shareChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- Trends over time -->
+    <section class="card chart-card">
+      <div class="card-head">
+        <h2>Trends over time</h2>
+        <p class="sub" id="trendSub">Rising &amp; falling themes across all 15 tracked journals</p>
+      </div>
+      <div class="chart-box tall"><canvas id="trendChart"></canvas></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        Data source: <a href="https://www.ncbi.nlm.nih.gov/home/develop/api/" target="_blank" rel="noopener">PubMed / NCBI E-utilities</a>.
+        Counts are Title/Abstract matches and may overlap. Rebuild any time with
+        <code>python3 scripts/fetch_pubmed.py</code>.
+      </p>
+      <p class="muted">Built for educational / research use. Not affiliated with NCBI or the listed publishers.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
