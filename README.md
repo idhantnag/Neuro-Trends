@@ -16,13 +16,23 @@ so it hosts for free on **GitHub Pages**.
 ## Features
 
 - 📈 **Publication volume over time** for each journal (2015–2024).
-- 🏛️ **Journal comparison** — total output of all 15 journals, click a bar to filter.
+- 🏛️ **Journal comparison** — total output of all 15 journals, sortable by output or
+  impact factor; click a bar to filter.
+- ⭐ **Output vs. impact factor** bubble chart — see which venues are high-volume vs
+  high-prestige, with papers organized by approximate Journal Impact Factor (JCR).
 - 🔬 **Category explorer** with four lenses:
   - **Keywords & Methods** (optogenetics, single-cell sequencing, CRISPR, fMRI, …)
   - **Diseases & Disorders** (Alzheimer's, Parkinson's, epilepsy, glioma, …)
   - **Therapeutics & Interventions** (gene therapy, DBS, psychedelics, immunotherapy, …)
   - **Research Topics** (neurodegeneration, neurodevelopment, cognition, BCI, …)
 - ⏱️ **Trends over time** — rising and falling themes across the whole journal set.
+- 🌍 **Research groups** — where the work comes from:
+  - **By location** — output by country (author affiliations), colored by region.
+  - **Leading institutions** — a sortable table of 20 top research groups with their
+    location, output volume, volume-weighted impact factor, and primary field.
+- 🧪 **Drug-discovery pipeline stage** — every paper classified along the discovery
+  path (**in silico → in vitro → animal models → clinical trials**), as a per-journal
+  distribution plus a field-wide trend over time.
 - 🎛️ **Journal filter** applied across the whole dashboard.
 - 🌗 Light / dark theme, responsive layout.
 
@@ -75,8 +85,16 @@ Add an `NCBI_API_KEY` repository secret to speed it up.
 
 ## Notes & caveats
 
-- Counts are **Title/Abstract keyword matches**; a single paper can match several
-  terms, so category totals are not mutually exclusive.
+- Counts are **Title/Abstract keyword matches** (or **affiliation `[ad]` matches** for
+  geography/institutions); a single paper can match several terms, countries, or
+  pipeline stages, so totals are not mutually exclusive.
+- **Impact factors are approximate, static JCR estimates** used for ranking only —
+  edit them in `JOURNALS` at the top of `scripts/fetch_pubmed.py`.
+- **Institution impact factor** is the volume-weighted average impact factor of the
+  journals that group published in (across the 15 tracked venues).
+- **Pipeline stages are inferred** from Title/Abstract cues and publication type, so
+  shares reflect stage-tagged mentions rather than a strict one-paper-one-stage split.
+- Affiliation strings are messy, so country/institution counts are indicative.
 - The most recent year may still be accruing indexed records in PubMed.
 - Journal names are matched via PubMed's `[Journal]` field.
 

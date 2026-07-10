@@ -7,8 +7,21 @@
   const ALL = "__ALL__";
   const PALETTE = ["#7c6cff", "#22d3ee", "#f472b6", "#34d399", "#fbbf24",
     "#60a5fa", "#f87171", "#a78bfa", "#2dd4bf", "#fb923c", "#e879f9", "#4ade80"];
+  const REGION_COLORS = {
+    "North America": "#7c6cff",
+    "Europe": "#22d3ee",
+    "Asia": "#f472b6",
+    "Oceania": "#34d399",
+    "Middle East": "#fbbf24",
+    "South America": "#fb923c",
+    "Africa": "#f87171",
+  };
+  const regionColor = (r) => REGION_COLORS[r] || "#94a3b8";
 
-  const state = { data: null, journal: ALL, category: "keywords" };
+  const state = {
+    data: null, journal: ALL, category: "keywords",
+    journalSort: "output", groupsView: "geo", instSort: "total",
+  };
   const charts = {};
 
   // ---- helpers ------------------------------------------------------------
@@ -98,13 +111,19 @@
     $("#volumeSub").textContent = `Indexed articles per year · ${label}`;
   }
 
+  function impactOf(journal) {
+    return (state.data.journalMeta && state.data.journalMeta[journal])
+      ? state.data.journalMeta[journal].impactFactor : 0;
+  }
+
   function renderJournals() {
     const ctx = $("#journalChart");
     const { data } = state;
-    const rows = data.journals.map((j) => ({ j, total: sumValues(data.totals[j]) }))
-      .sort((a, b) => b.total - a.total);
+    const rows = data.journals.map((j) => ({ j, total: sumValues(data.totals[j]), impact: impactOf(j) }));
+    rows.sort((a, b) => state.journalSort === "impact" ? b.impact - a.impact : b.total - a.total);
     const colors = rows.map((r) =>
       state.journal !== ALL && r.j === state.journal ? "#22d3ee" : "#7c6cff");
+    const tt = baseOptions().plugins.tooltip;
     const cfg = {
       type: "bar",
       data: {
@@ -113,7 +132,14 @@
       },
       options: baseOptions({
         indexAxis: "y",
-        plugins: { legend: { display: false }, tooltip: baseOptions().plugins.tooltip },
+        plugins: {
+          legend: { display: false },
+          tooltip: Object.assign({}, tt, {
+            callbacks: {
+              afterLabel: (c) => `Impact factor ≈ ${rows[c.dataIndex].impact}`,
+            },
+          }),
+        },
         onClick: (_e, els) => {
           if (!els.length) return;
           const clicked = rows[els[0].index].j;
@@ -124,6 +150,55 @@
       }),
     };
     upsert("journals", ctx, cfg);
+  }
+
+  function renderImpact() {
+    const ctx = $("#impactChart");
+    const { data } = state;
+    const points = data.journals.map((j, i) => {
+      const total = sumValues(data.totals[j]);
+      return {
+        x: total, y: impactOf(j), r: 6 + Math.sqrt(total) / 22,
+        label: j, color: PALETTE[i % PALETTE.length],
+        selected: state.journal === j,
+      };
+    });
+    const tt = baseOptions().plugins.tooltip;
+    const cfg = {
+      type: "bubble",
+      data: {
+        datasets: [{
+          data: points,
+          backgroundColor: points.map((p) => p.selected ? "#22d3ee" : p.color + "cc"),
+          borderColor: points.map((p) => p.selected ? "#22d3ee" : p.color),
+          borderWidth: points.map((p) => p.selected ? 3 : 1),
+        }],
+      },
+      options: baseOptions({
+        plugins: {
+          legend: { display: false },
+          tooltip: Object.assign({}, tt, {
+            callbacks: {
+              label: (c) => {
+                const p = c.raw;
+                return `${p.label}: ${fmt(p.x)} articles · IF ≈ ${p.y}`;
+              },
+            },
+          }),
+        },
+        scales: {
+          x: {
+            title: { display: true, text: "Total articles (2015–2024)", color: themeColors().muted },
+            ticks: { color: themeColors().muted, font: { size: 11 } }, grid: { color: themeColors().grid }, beginAtZero: true,
+          },
+          y: {
+            title: { display: true, text: "Impact factor (approx.)", color: themeColors().muted },
+            ticks: { color: themeColors().muted, font: { size: 11 } }, grid: { color: themeColors().grid }, beginAtZero: true,
+          },
+        },
+      }),
+    };
+    upsert("impact", ctx, cfg);
   }
 
   function renderTerms() {
@@ -200,6 +275,122 @@
       `${data.categoryLabels[category]} — mentions per year across all ${data.journals.length} tracked journals`;
   }
 
+  // ---- geography & institutions ------------------------------------------
+  function countryValue(country) {
+    const cj = state.data.geography.byCountryJournal[country];
+    return state.journal === ALL ? sumValues(cj) : (cj[state.journal] || 0);
+  }
+
+  function renderGeography() {
+    const ctx = $("#geoChart");
+    const { data } = state;
+    const geo = data.geography;
+    const rows = geo.countries.map((c) => ({ c, region: geo.regions[c], value: countryValue(c) }))
+      .filter((r) => r.value > 0)
+      .sort((a, b) => b.value - a.value);
+    const tt = baseOptions().plugins.tooltip;
+    const cfg = {
+      type: "bar",
+      data: {
+        labels: rows.map((r) => r.c),
+        datasets: [{
+          label: "Articles", data: rows.map((r) => r.value),
+          backgroundColor: rows.map((r) => regionColor(r.region)), borderRadius: 6,
+        }],
+      },
+      options: baseOptions({
+        indexAxis: "y",
+        plugins: {
+          legend: { display: false },
+          tooltip: Object.assign({}, tt, {
+            callbacks: { afterLabel: (c) => rows[c.dataIndex].region },
+          }),
+        },
+      }),
+    };
+    upsert("geo", ctx, cfg);
+
+    const jlabel = state.journal === ALL ? "all 15 journals" : state.journal;
+    $("#groupsSub").textContent =
+      `Author affiliations across ${jlabel} — contributions by country and institution`;
+
+    // region legend (shared markup for both views)
+    const present = [...new Set(rows.map((r) => r.region))];
+    const legendHtml = present.map((r) =>
+      `<span><i class="dot" style="background:${regionColor(r)}"></i>${r}</span>`).join("");
+    $("#regionLegend").innerHTML = legendHtml;
+    $("#regionLegend2").innerHTML = legendHtml;
+  }
+
+  function renderInstitutions() {
+    const { data } = state;
+    const rows = data.institutions.slice().sort((a, b) =>
+      state.instSort === "impactFactor" ? b.impactFactor - a.impactFactor : b.total - a.total);
+    const body = rows.map((r, i) => `
+      <tr>
+        <td class="rank">${i + 1}</td>
+        <td class="inst-name">${r.name}</td>
+        <td><span class="loc"><i class="dot" style="background:${regionColor(r.region)}"></i>${r.country}</span></td>
+        <td class="num">${fmt(r.total)}</td>
+        <td class="num"><span class="if-badge">${r.impactFactor}</span></td>
+        <td><span class="field-tag">${r.dominantField}</span></td>
+      </tr>`).join("");
+    $("#instTable").querySelector("tbody").innerHTML = body;
+  }
+
+  function renderPipeline() {
+    const { data, journal } = state;
+    const pipe = data.pipeline;
+    const shares = pipe.stages.map((s) => {
+      const bj = pipe.byJournal[s];
+      return journal === ALL ? sumValues(bj) : (bj[journal] || 0);
+    });
+    const stageColors = ["#a78bfa", "#22d3ee", "#fbbf24", "#f472b6"];
+    const tt = baseOptions().plugins.tooltip;
+
+    upsert("pipeline", $("#pipelineChart"), {
+      type: "doughnut",
+      data: {
+        labels: pipe.stages,
+        datasets: [{
+          data: shares, backgroundColor: stageColors,
+          borderColor: cssVar("--card-solid") || "#141b38", borderWidth: 2,
+        }],
+      },
+      options: baseOptions({
+        cutout: "56%", scales: {},
+        plugins: {
+          legend: { position: "right", labels: { color: themeColors().muted, boxWidth: 12, usePointStyle: true, font: { size: 11 } } },
+          tooltip: Object.assign({}, tt, {
+            callbacks: {
+              label: (c) => {
+                const total = shares.reduce((a, b) => a + b, 0) || 1;
+                return `${c.label}: ${fmt(c.raw)} (${Math.round(c.raw / total * 100)}%)`;
+              },
+            },
+          }),
+        },
+      }),
+    });
+
+    // stage trends over time (all journals)
+    const datasets = pipe.stages.map((s, i) => ({
+      label: s,
+      data: data.years.map((y) => pipe.trend[s][String(y)] || 0),
+      borderColor: stageColors[i], backgroundColor: stageColors[i],
+      tension: 0.32, borderWidth: 2, pointRadius: 2, pointHoverRadius: 5, fill: false,
+    }));
+    upsert("pipelineTrend", $("#pipelineTrendChart"), {
+      type: "line",
+      data: { labels: data.years, datasets },
+      options: baseOptions(),
+    });
+
+    const jlabel = journal === ALL ? "all tracked journals" : journal;
+    $("#pipelineSub").textContent =
+      `Stage of the discovery path across ${jlabel} · trend line shows all 15 journals over time`;
+  }
+
   function upsert(key, ctx, cfg) {
     if (charts[key]) charts[key].destroy();
     charts[key] = new Chart(ctx, cfg);
@@ -245,9 +436,13 @@
     renderStats();
     renderVolume();
     renderJournals();
+    renderImpact();
     renderTerms();
     renderShare();
     renderTrends();
+    renderGeography();
+    renderInstitutions();
+    renderPipeline();
   }
 
   function buildControls() {
@@ -274,9 +469,31 @@
       tabs.appendChild(b);
     });
 
+    // segmented toggles
+    segGroup("#journalSort", "sort", (v) => { state.journalSort = v; renderJournals(); });
+    segGroup("#instSort", "sort", (v) => { state.instSort = v; renderInstitutions(); });
+    segGroup("#groupsView", "view", (v) => {
+      state.groupsView = v;
+      $("#geoView").hidden = v !== "geo";
+      $("#instView").hidden = v !== "inst";
+      if (v === "geo") renderGeography(); else renderInstitutions();
+    });
+
     $("#periodLabel").textContent = `${data.years[0]}–${data.years[data.years.length - 1]}`;
     const genDate = data.meta.generated ? data.meta.generated.slice(0, 10) : "—";
     $("#sourceNote").innerHTML = `Source: <strong>${data.meta.source}</strong><br>Updated ${genDate} · ${fmt(data.meta.requests || 0)} PubMed queries`;
+  }
+
+  function segGroup(sel, attr, onChange) {
+    const group = $(sel);
+    if (!group) return;
+    group.querySelectorAll(".seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        group.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        onChange(btn.dataset[attr]);
+      });
+    });
   }
 
   function setupTheme() {

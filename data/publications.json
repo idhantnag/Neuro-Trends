@@ -4,8 +4,8 @@
     "source": "PubMed / NCBI E-utilities",
     "yearStart": 2015,
     "yearEnd": 2024,
-    "note": "Counts are PubMed Title/Abstract matches per journal per year. A paper may match several terms. Recent years may still be accruing indexed records.",
-    "requests": 1075
+    "note": "Counts are PubMed Title/Abstract or affiliation matches per journal per year. A paper may match several terms/countries/stages. Impact factors are approximate JCR estimates for ranking only.",
+    "requests": 2015
   },
   "journals": [
     "Nature",
@@ -1361,6 +1361,891 @@
         "2022": 8,
         "2023": 5,
         "2024": 6
+      }
+    }
+  },
+  "journalMeta": {
+    "Nature": {
+      "impactFactor": 50.5
+    },
+    "Science": {
+      "impactFactor": 44.7
+    },
+    "Cell": {
+      "impactFactor": 45.5
+    },
+    "Nature Neuroscience": {
+      "impactFactor": 21.2
+    },
+    "Neuron": {
+      "impactFactor": 16.2
+    },
+    "Nature Medicine": {
+      "impactFactor": 58.7
+    },
+    "Cell Reports": {
+      "impactFactor": 7.5
+    },
+    "PNAS": {
+      "impactFactor": 9.4
+    },
+    "The Lancet Neurology": {
+      "impactFactor": 46.5
+    },
+    "Brain": {
+      "impactFactor": 10.6
+    },
+    "Journal of Neuroscience": {
+      "impactFactor": 4.4
+    },
+    "Nature Reviews Neuroscience": {
+      "impactFactor": 28.7
+    },
+    "eLife": {
+      "impactFactor": 6.4
+    },
+    "Nature Communications": {
+      "impactFactor": 15.7
+    },
+    "Molecular Psychiatry": {
+      "impactFactor": 9.6
+    }
+  },
+  "geography": {
+    "countries": [
+      "United States",
+      "China",
+      "United Kingdom",
+      "Germany",
+      "Japan",
+      "France",
+      "Canada",
+      "Italy",
+      "Netherlands",
+      "Switzerland",
+      "Australia",
+      "Spain",
+      "Sweden",
+      "South Korea",
+      "Israel",
+      "Belgium",
+      "Denmark",
+      "Austria",
+      "India",
+      "Singapore"
+    ],
+    "regions": {
+      "United States": "North America",
+      "China": "Asia",
+      "United Kingdom": "Europe",
+      "Germany": "Europe",
+      "Japan": "Asia",
+      "France": "Europe",
+      "Canada": "North America",
+      "Italy": "Europe",
+      "Netherlands": "Europe",
+      "Switzerland": "Europe",
+      "Australia": "Oceania",
+      "Spain": "Europe",
+      "Sweden": "Europe",
+      "South Korea": "Asia",
+      "Israel": "Middle East",
+      "Belgium": "Europe",
+      "Denmark": "Europe",
+      "Austria": "Europe",
+      "India": "Asia",
+      "Singapore": "Asia"
+    },
+    "byCountryJournal": {
+      "United States": {
+        "Nature": 8652,
+        "Science": 8698,
+        "Cell": 3886,
+        "Nature Neuroscience": 1716,
+        "Neuron": 2992,
+        "Nature Medicine": 2440,
+        "Cell Reports": 7955,
+        "PNAS": 147,
+        "The Lancet Neurology": 898,
+        "Brain": 1658,
+        "Journal of Neuroscience": 8,
+        "Nature Reviews Neuroscience": 384,
+        "eLife": 9386,
+        "Nature Communications": 30316,
+        "Molecular Psychiatry": 2144
+      },
+      "China": {
+        "Nature": 2069,
+        "Science": 1676,
+        "Cell": 594,
+        "Nature Neuroscience": 223,
+        "Neuron": 329,
+        "Nature Medicine": 335,
+        "Cell Reports": 2342,
+        "PNAS": 5160,
+        "The Lancet Neurology": 110,
+        "Brain": 255,
+        "Journal of Neuroscience": 587,
+        "Nature Reviews Neuroscience": 21,
+        "eLife": 1357,
+        "Nature Communications": 18219,
+        "Molecular Psychiatry": 500
+      },
+      "United Kingdom": {
+        "Nature": 510,
+        "Science": 301,
+        "Cell": 73,
+        "Nature Neuroscience": 48,
+        "Neuron": 27,
+        "Nature Medicine": 176,
+        "Cell Reports": 145,
+        "PNAS": 4820,
+        "The Lancet Neurology": 54,
+        "Brain": 108,
+        "Journal of Neuroscience": 1086,
+        "Nature Reviews Neuroscience": 11,
+        "eLife": 2776,
+        "Nature Communications": 1682,
+        "Molecular Psychiatry": 160
+      },
+      "Germany": {
+        "Nature": 2629,
+        "Science": 2012,
+        "Cell": 682,
+        "Nature Neuroscience": 316,
+        "Neuron": 468,
+        "Nature Medicine": 472,
+        "Cell Reports": 1712,
+        "PNAS": 4344,
+        "The Lancet Neurology": 380,
+        "Brain": 757,
+        "Journal of Neuroscience": 903,
+        "Nature Reviews Neuroscience": 92,
+        "eLife": 2292,
+        "Nature Communications": 10836,
+        "Molecular Psychiatry": 580
+      },
+      "Japan": {
+        "Nature": 1047,
+        "Science": 752,
+        "Cell": 206,
+        "Nature Neuroscience": 98,
+        "Neuron": 172,
+        "Nature Medicine": 175,
+        "Cell Reports": 977,
+        "PNAS": 2189,
+        "The Lancet Neurology": 76,
+        "Brain": 150,
+        "Journal of Neuroscience": 478,
+        "Nature Reviews Neuroscience": 24,
+        "eLife": 758,
+        "Nature Communications": 5128,
+        "Molecular Psychiatry": 190
+      },
+      "France": {
+        "Nature": 1402,
+        "Science": 1135,
+        "Cell": 318,
+        "Nature Neuroscience": 157,
+        "Neuron": 252,
+        "Nature Medicine": 338,
+        "Cell Reports": 973,
+        "PNAS": 2633,
+        "The Lancet Neurology": 279,
+        "Brain": 506,
+        "Journal of Neuroscience": 446,
+        "Nature Reviews Neuroscience": 48,
+        "eLife": 1253,
+        "Nature Communications": 5854,
+        "Molecular Psychiatry": 309
+      },
+      "Canada": {
+        "Nature": 1123,
+        "Science": 1003,
+        "Cell": 315,
+        "Nature Neuroscience": 177,
+        "Neuron": 243,
+        "Nature Medicine": 362,
+        "Cell Reports": 959,
+        "PNAS": 2314,
+        "The Lancet Neurology": 281,
+        "Brain": 447,
+        "Journal of Neuroscience": 755,
+        "Nature Reviews Neuroscience": 48,
+        "eLife": 976,
+        "Nature Communications": 3934,
+        "Molecular Psychiatry": 466
+      },
+      "Italy": {
+        "Nature": 709,
+        "Science": 486,
+        "Cell": 134,
+        "Nature Neuroscience": 62,
+        "Neuron": 81,
+        "Nature Medicine": 273,
+        "Cell Reports": 545,
+        "PNAS": 1256,
+        "The Lancet Neurology": 278,
+        "Brain": 449,
+        "Journal of Neuroscience": 302,
+        "Nature Reviews Neuroscience": 24,
+        "eLife": 380,
+        "Nature Communications": 2969,
+        "Molecular Psychiatry": 228
+      },
+      "Netherlands": {
+        "Nature": 928,
+        "Science": 739,
+        "Cell": 231,
+        "Nature Neuroscience": 99,
+        "Neuron": 120,
+        "Nature Medicine": 307,
+        "Cell Reports": 586,
+        "PNAS": 1434,
+        "The Lancet Neurology": 274,
+        "Brain": 395,
+        "Journal of Neuroscience": 326,
+        "Nature Reviews Neuroscience": 31,
+        "eLife": 647,
+        "Nature Communications": 3431,
+        "Molecular Psychiatry": 322
+      },
+      "Switzerland": {
+        "Nature": 1282,
+        "Science": 940,
+        "Cell": 290,
+        "Nature Neuroscience": 184,
+        "Neuron": 235,
+        "Nature Medicine": 264,
+        "Cell Reports": 685,
+        "PNAS": 1656,
+        "The Lancet Neurology": 159,
+        "Brain": 219,
+        "Journal of Neuroscience": 235,
+        "Nature Reviews Neuroscience": 36,
+        "eLife": 799,
+        "Nature Communications": 4321,
+        "Molecular Psychiatry": 215
+      },
+      "Australia": {
+        "Nature": 1117,
+        "Science": 893,
+        "Cell": 222,
+        "Nature Neuroscience": 80,
+        "Neuron": 78,
+        "Nature Medicine": 275,
+        "Cell Reports": 529,
+        "PNAS": 1544,
+        "The Lancet Neurology": 206,
+        "Brain": 336,
+        "Journal of Neuroscience": 294,
+        "Nature Reviews Neuroscience": 25,
+        "eLife": 595,
+        "Nature Communications": 3772,
+        "Molecular Psychiatry": 379
+      },
+      "Spain": {
+        "Nature": 778,
+        "Science": 612,
+        "Cell": 190,
+        "Nature Neuroscience": 74,
+        "Neuron": 89,
+        "Nature Medicine": 248,
+        "Cell Reports": 473,
+        "PNAS": 1178,
+        "The Lancet Neurology": 174,
+        "Brain": 256,
+        "Journal of Neuroscience": 200,
+        "Nature Reviews Neuroscience": 21,
+        "eLife": 498,
+        "Nature Communications": 3177,
+        "Molecular Psychiatry": 228
+      },
+      "Sweden": {
+        "Nature": 656,
+        "Science": 539,
+        "Cell": 153,
+        "Nature Neuroscience": 76,
+        "Neuron": 64,
+        "Nature Medicine": 208,
+        "Cell Reports": 434,
+        "PNAS": 1204,
+        "The Lancet Neurology": 98,
+        "Brain": 212,
+        "Journal of Neuroscience": 127,
+        "Nature Reviews Neuroscience": 21,
+        "eLife": 445,
+        "Nature Communications": 2656,
+        "Molecular Psychiatry": 291
+      },
+      "South Korea": {
+        "Nature": 345,
+        "Science": 194,
+        "Cell": 59,
+        "Nature Neuroscience": 42,
+        "Neuron": 42,
+        "Nature Medicine": 67,
+        "Cell Reports": 200,
+        "PNAS": 525,
+        "The Lancet Neurology": 33,
+        "Brain": 46,
+        "Journal of Neuroscience": 72,
+        "Nature Reviews Neuroscience": 7,
+        "eLife": 193,
+        "Nature Communications": 2057,
+        "Molecular Psychiatry": 95
+      },
+      "Israel": {
+        "Nature": 516,
+        "Science": 368,
+        "Cell": 256,
+        "Nature Neuroscience": 108,
+        "Neuron": 145,
+        "Nature Medicine": 183,
+        "Cell Reports": 449,
+        "PNAS": 1110,
+        "The Lancet Neurology": 42,
+        "Brain": 124,
+        "Journal of Neuroscience": 220,
+        "Nature Reviews Neuroscience": 16,
+        "eLife": 426,
+        "Nature Communications": 1688,
+        "Molecular Psychiatry": 123
+      },
+      "Belgium": {
+        "Nature": 468,
+        "Science": 319,
+        "Cell": 112,
+        "Nature Neuroscience": 43,
+        "Neuron": 83,
+        "Nature Medicine": 141,
+        "Cell Reports": 255,
+        "PNAS": 573,
+        "The Lancet Neurology": 104,
+        "Brain": 186,
+        "Journal of Neuroscience": 143,
+        "Nature Reviews Neuroscience": 13,
+        "eLife": 264,
+        "Nature Communications": 1462,
+        "Molecular Psychiatry": 76
+      },
+      "Denmark": {
+        "Nature": 566,
+        "Science": 408,
+        "Cell": 122,
+        "Nature Neuroscience": 42,
+        "Neuron": 29,
+        "Nature Medicine": 138,
+        "Cell Reports": 298,
+        "PNAS": 783,
+        "The Lancet Neurology": 96,
+        "Brain": 142,
+        "Journal of Neuroscience": 81,
+        "Nature Reviews Neuroscience": 14,
+        "eLife": 296,
+        "Nature Communications": 1898,
+        "Molecular Psychiatry": 124
+      },
+      "Austria": {
+        "Nature": 507,
+        "Science": 363,
+        "Cell": 121,
+        "Nature Neuroscience": 29,
+        "Neuron": 57,
+        "Nature Medicine": 86,
+        "Cell Reports": 208,
+        "PNAS": 693,
+        "The Lancet Neurology": 98,
+        "Brain": 138,
+        "Journal of Neuroscience": 65,
+        "Nature Reviews Neuroscience": 5,
+        "eLife": 297,
+        "Nature Communications": 1510,
+        "Molecular Psychiatry": 55
+      },
+      "India": {
+        "Nature": 181,
+        "Science": 204,
+        "Cell": 26,
+        "Nature Neuroscience": 16,
+        "Neuron": 9,
+        "Nature Medicine": 59,
+        "Cell Reports": 117,
+        "PNAS": 417,
+        "The Lancet Neurology": 30,
+        "Brain": 30,
+        "Journal of Neuroscience": 49,
+        "Nature Reviews Neuroscience": 0,
+        "eLife": 237,
+        "Nature Communications": 813,
+        "Molecular Psychiatry": 30
+      },
+      "Singapore": {
+        "Nature": 277,
+        "Science": 199,
+        "Cell": 91,
+        "Nature Neuroscience": 21,
+        "Neuron": 21,
+        "Nature Medicine": 77,
+        "Cell Reports": 246,
+        "PNAS": 572,
+        "The Lancet Neurology": 19,
+        "Brain": 24,
+        "Journal of Neuroscience": 39,
+        "Nature Reviews Neuroscience": 4,
+        "eLife": 176,
+        "Nature Communications": 1828,
+        "Molecular Psychiatry": 48
+      }
+    }
+  },
+  "institutions": [
+    {
+      "name": "Harvard University",
+      "country": "United States",
+      "region": "North America",
+      "total": 13974,
+      "impactFactor": 23.3,
+      "fields": {
+        "Neurodegeneration": 709,
+        "Psychiatry & mental health": 532,
+        "Neuro-oncology": 138,
+        "Genomics & omics": 1155,
+        "Circuits & systems": 308,
+        "Drug discovery & therapeutics": 823
+      },
+      "dominantField": "Genomics & omics"
+    },
+    {
+      "name": "Max Planck Society",
+      "country": "Germany",
+      "region": "Europe",
+      "total": 8219,
+      "impactFactor": 20.5,
+      "fields": {
+        "Neurodegeneration": 226,
+        "Psychiatry & mental health": 262,
+        "Neuro-oncology": 11,
+        "Genomics & omics": 412,
+        "Circuits & systems": 191,
+        "Drug discovery & therapeutics": 106
+      },
+      "dominantField": "Genomics & omics"
+    },
+    {
+      "name": "Stanford University",
+      "country": "United States",
+      "region": "North America",
+      "total": 7418,
+      "impactFactor": 23.2,
+      "fields": {
+        "Neurodegeneration": 269,
+        "Psychiatry & mental health": 223,
+        "Neuro-oncology": 56,
+        "Genomics & omics": 505,
+        "Circuits & systems": 235,
+        "Drug discovery & therapeutics": 322
+      },
+      "dominantField": "Genomics & omics"
+    },
+    {
+      "name": "University of Oxford",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "total": 5591,
+      "impactFactor": 21.4,
+      "fields": {
+        "Neurodegeneration": 222,
+        "Psychiatry & mental health": 175,
+        "Neuro-oncology": 17,
+        "Genomics & omics": 265,
+        "Circuits & systems": 102,
+        "Drug discovery & therapeutics": 152
+      },
+      "dominantField": "Genomics & omics"
+    },
+    {
+      "name": "University of Cambridge",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "total": 5194,
+      "impactFactor": 22.1,
+      "fields": {
+        "Neurodegeneration": 315,
+        "Psychiatry & mental health": 156,
+        "Neuro-oncology": 20,
+        "Genomics & omics": 338,
+        "Circuits & systems": 107,
+        "Drug discovery & therapeutics": 161
+      },
+      "dominantField": "Genomics & omics"
+    },
+    {
+      "name": "MIT",
+      "country": "United States",
+      "region": "North America",
+      "total": 4889,
+      "impactFactor": 23.8,
+      "fields": {
+        "Neurodegeneration": 117,
+        "Psychiatry & mental health": 102,
+        "Neuro-oncology": 24,
+        "Genomics & omics": 285,
+        "Circuits & systems": 124,
+        "Drug discovery & therapeutics": 162
+      },
+      "dominantField": "Genomics & omics"
+    },
+    {
+      "name": "Columbia University",
+      "country": "United States",
+      "region": "North America",
+      "total": 4543,
+      "impactFactor": 21.7,
+      "fields": {
+        "Neurodegeneration": 302,
+        "Psychiatry & mental health": 227,
+        "Neuro-oncology": 42,
+        "Genomics & omics": 226,
+        "Circuits & systems": 175,
+        "Drug discovery & therapeutics": 174
+      },
+      "dominantField": "Neurodegeneration"
+    },
+    {
+      "name": "University of Pennsylvania",
+      "country": "United States",
+      "region": "North America",
+      "total": 4284,
+      "impactFactor": 20.7,
+      "fields": {
+        "Neurodegeneration": 283,
+        "Psychiatry & mental health": 199,
+        "Neuro-oncology": 32,
+        "Genomics & omics": 273,
+        "Circuits & systems": 105,
+        "Drug discovery & therapeutics": 248
+      },
+      "dominantField": "Neurodegeneration"
+    },
+    {
+      "name": "University College London",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "total": 4271,
+      "impactFactor": 21.3,
+      "fields": {
+        "Neurodegeneration": 393,
+        "Psychiatry & mental health": 190,
+        "Neuro-oncology": 18,
+        "Genomics & omics": 181,
+        "Circuits & systems": 101,
+        "Drug discovery & therapeutics": 137
+      },
+      "dominantField": "Neurodegeneration"
+    },
+    {
+      "name": "Johns Hopkins University",
+      "country": "United States",
+      "region": "North America",
+      "total": 4050,
+      "impactFactor": 20.5,
+      "fields": {
+        "Neurodegeneration": 257,
+        "Psychiatry & mental health": 221,
+        "Neuro-oncology": 31,
+        "Genomics & omics": 224,
+        "Circuits & systems": 95,
+        "Drug discovery & therapeutics": 203
+      },
+      "dominantField": "Neurodegeneration"
+    },
+    {
+      "name": "NIH",
+      "country": "United States",
+      "region": "North America",
+      "total": 3812,
+      "impactFactor": 20.4,
+      "fields": {
+        "Neurodegeneration": 197,
+        "Psychiatry & mental health": 145,
+        "Neuro-oncology": 12,
+        "Genomics & omics": 248,
+        "Circuits & systems": 98,
+        "Drug discovery & therapeutics": 216
+      },
+      "dominantField": "Genomics & omics"
+    },
+    {
+      "name": "Yale University",
+      "country": "United States",
+      "region": "North America",
+      "total": 3581,
+      "impactFactor": 20.6,
+      "fields": {
+        "Neurodegeneration": 104,
+        "Psychiatry & mental health": 202,
+        "Neuro-oncology": 19,
+        "Genomics & omics": 182,
+        "Circuits & systems": 109,
+        "Drug discovery & therapeutics": 124
+      },
+      "dominantField": "Psychiatry & mental health"
+    },
+    {
+      "name": "University of Toronto",
+      "country": "Canada",
+      "region": "North America",
+      "total": 3305,
+      "impactFactor": 20.4,
+      "fields": {
+        "Neurodegeneration": 195,
+        "Psychiatry & mental health": 192,
+        "Neuro-oncology": 44,
+        "Genomics & omics": 217,
+        "Circuits & systems": 72,
+        "Drug discovery & therapeutics": 153
+      },
+      "dominantField": "Genomics & omics"
+    },
+    {
+      "name": "Tsinghua University",
+      "country": "China",
+      "region": "Asia",
+      "total": 3256,
+      "impactFactor": 20.1,
+      "fields": {
+        "Neurodegeneration": 59,
+        "Psychiatry & mental health": 59,
+        "Neuro-oncology": 8,
+        "Genomics & omics": 146,
+        "Circuits & systems": 61,
+        "Drug discovery & therapeutics": 121
+      },
+      "dominantField": "Genomics & omics"
+    },
+    {
+      "name": "Broad Institute",
+      "country": "United States",
+      "region": "North America",
+      "total": 3243,
+      "impactFactor": 27.5,
+      "fields": {
+        "Neurodegeneration": 173,
+        "Psychiatry & mental health": 166,
+        "Neuro-oncology": 53,
+        "Genomics & omics": 573,
+        "Circuits & systems": 37,
+        "Drug discovery & therapeutics": 243
+      },
+      "dominantField": "Genomics & omics"
+    },
+    {
+      "name": "University of Tokyo",
+      "country": "Japan",
+      "region": "Asia",
+      "total": 3185,
+      "impactFactor": 19.7,
+      "fields": {
+        "Neurodegeneration": 65,
+        "Psychiatry & mental health": 61,
+        "Neuro-oncology": 8,
+        "Genomics & omics": 105,
+        "Circuits & systems": 68,
+        "Drug discovery & therapeutics": 90
+      },
+      "dominantField": "Genomics & omics"
+    },
+    {
+      "name": "Peking University",
+      "country": "China",
+      "region": "Asia",
+      "total": 3129,
+      "impactFactor": 19.6,
+      "fields": {
+        "Neurodegeneration": 50,
+        "Psychiatry & mental health": 112,
+        "Neuro-oncology": 13,
+        "Genomics & omics": 163,
+        "Circuits & systems": 62,
+        "Drug discovery & therapeutics": 133
+      },
+      "dominantField": "Genomics & omics"
+    },
+    {
+      "name": "ETH Zurich",
+      "country": "Switzerland",
+      "region": "Europe",
+      "total": 2999,
+      "impactFactor": 22.8,
+      "fields": {
+        "Neurodegeneration": 62,
+        "Psychiatry & mental health": 70,
+        "Neuro-oncology": 9,
+        "Genomics & omics": 121,
+        "Circuits & systems": 55,
+        "Drug discovery & therapeutics": 75
+      },
+      "dominantField": "Genomics & omics"
+    },
+    {
+      "name": "UC San Francisco",
+      "country": "United States",
+      "region": "North America",
+      "total": 2488,
+      "impactFactor": 23.7,
+      "fields": {
+        "Neurodegeneration": 224,
+        "Psychiatry & mental health": 94,
+        "Neuro-oncology": 36,
+        "Genomics & omics": 219,
+        "Circuits & systems": 96,
+        "Drug discovery & therapeutics": 150
+      },
+      "dominantField": "Neurodegeneration"
+    },
+    {
+      "name": "Karolinska Institute",
+      "country": "Sweden",
+      "region": "Europe",
+      "total": 2361,
+      "impactFactor": 19.5,
+      "fields": {
+        "Neurodegeneration": 184,
+        "Psychiatry & mental health": 205,
+        "Neuro-oncology": 23,
+        "Genomics & omics": 274,
+        "Circuits & systems": 33,
+        "Drug discovery & therapeutics": 106
+      },
+      "dominantField": "Genomics & omics"
+    }
+  ],
+  "pipeline": {
+    "stages": [
+      "In silico",
+      "In vitro",
+      "Animal models",
+      "Clinical trials"
+    ],
+    "byJournal": {
+      "In silico": {
+        "Nature": 52,
+        "Science": 34,
+        "Cell": 37,
+        "Nature Neuroscience": 19,
+        "Neuron": 71,
+        "Nature Medicine": 12,
+        "Cell Reports": 156,
+        "PNAS": 613,
+        "The Lancet Neurology": 2,
+        "Brain": 44,
+        "Journal of Neuroscience": 238,
+        "Nature Reviews Neuroscience": 1,
+        "eLife": 312,
+        "Nature Communications": 587,
+        "Molecular Psychiatry": 25
+      },
+      "In vitro": {
+        "Nature": 576,
+        "Science": 270,
+        "Cell": 360,
+        "Nature Neuroscience": 68,
+        "Neuron": 116,
+        "Nature Medicine": 155,
+        "Cell Reports": 1406,
+        "PNAS": 2737,
+        "The Lancet Neurology": 7,
+        "Brain": 171,
+        "Journal of Neuroscience": 564,
+        "Nature Reviews Neuroscience": 7,
+        "eLife": 1175,
+        "Nature Communications": 3514,
+        "Molecular Psychiatry": 189
+      },
+      "Animal models": {
+        "Nature": 2599,
+        "Science": 1240,
+        "Cell": 1437,
+        "Nature Neuroscience": 980,
+        "Neuron": 1712,
+        "Nature Medicine": 609,
+        "Cell Reports": 6195,
+        "PNAS": 7683,
+        "The Lancet Neurology": 32,
+        "Brain": 757,
+        "Journal of Neuroscience": 4321,
+        "Nature Reviews Neuroscience": 49,
+        "eLife": 7345,
+        "Nature Communications": 11746,
+        "Molecular Psychiatry": 1062
+      },
+      "Clinical trials": {
+        "Nature": 86,
+        "Science": 24,
+        "Cell": 31,
+        "Nature Neuroscience": 3,
+        "Neuron": 5,
+        "Nature Medicine": 402,
+        "Cell Reports": 113,
+        "PNAS": 242,
+        "The Lancet Neurology": 231,
+        "Brain": 105,
+        "Journal of Neuroscience": 92,
+        "Nature Reviews Neuroscience": 0,
+        "eLife": 57,
+        "Nature Communications": 482,
+        "Molecular Psychiatry": 82
+      }
+    },
+    "trend": {
+      "In silico": {
+        "2015": 132,
+        "2016": 152,
+        "2017": 182,
+        "2018": 190,
+        "2019": 206,
+        "2020": 235,
+        "2021": 274,
+        "2022": 281,
+        "2023": 278,
+        "2024": 345
+      },
+      "In vitro": {
+        "2015": 979,
+        "2016": 955,
+        "2017": 1101,
+        "2018": 1101,
+        "2019": 1115,
+        "2020": 1190,
+        "2021": 1291,
+        "2022": 1266,
+        "2023": 1235,
+        "2024": 1366
+      },
+      "Animal models": {
+        "2015": 4316,
+        "2016": 4458,
+        "2017": 4736,
+        "2018": 4695,
+        "2019": 4817,
+        "2020": 5050,
+        "2021": 5324,
+        "2022": 5227,
+        "2023": 5088,
+        "2024": 5542
+      },
+      "Clinical trials": {
+        "2015": 146,
+        "2016": 109,
+        "2017": 130,
+        "2018": 164,
+        "2019": 156,
+        "2020": 169,
+        "2021": 260,
+        "2022": 237,
+        "2023": 281,
+        "2024": 408
       }
     }
   }

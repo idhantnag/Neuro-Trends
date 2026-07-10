@@ -15,6 +15,15 @@ Usage:
         --year-start 2015 --year-end 2024 --out data/publications.json
 
 Re-run any time to refresh the data the site displays.
+
+Sections produced:
+  * totals          — journal x year publication volume
+  * termsByJournal  — keyword/disease/therapeutic/topic counts per journal
+  * termTrends      — those terms over time (all tracked journals)
+  * geography       — output by country (affiliation field), journal-filterable
+  * institutions    — leading research groups: location, volume, field, impact
+  * pipeline        — drug-discovery stage classification (in silico ... trials)
+  * journalMeta     — approximate Journal Impact Factor per journal
 """
 from __future__ import annotations
 
@@ -31,25 +40,28 @@ from urllib.error import HTTPError, URLError
 ESEARCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 
 # ---------------------------------------------------------------------------
-# Tracked journals: display name -> PubMed [Journal] query fragment.
-# 15 of the most reputable general-biology / neuroscience venues.
+# Tracked journals: display name -> PubMed [Journal] query fragment, plus an
+# approximate recent Journal Impact Factor (Clarivate JCR, ~2023). Impact
+# factors are static, editorial-quality estimates for ranking only — update
+# them here as new JCR releases land.
 # ---------------------------------------------------------------------------
 JOURNALS = [
-    ("Nature", "Nature[Journal]"),
-    ("Science", "Science[Journal]"),
-    ("Cell", "Cell[Journal]"),
-    ("Nature Neuroscience", "Nature neuroscience[Journal]"),
-    ("Neuron", "Neuron[Journal]"),
-    ("Nature Medicine", "Nature medicine[Journal]"),
-    ("Cell Reports", "Cell reports[Journal]"),
-    ("PNAS", "pnas[Journal]"),
-    ("The Lancet Neurology", "The Lancet. Neurology[Journal]"),
-    ("Brain", "Brain[Journal]"),
-    ("Journal of Neuroscience", "The Journal of neuroscience[Journal]"),
-    ("Nature Reviews Neuroscience", "Nature reviews. Neuroscience[Journal]"),
-    ("eLife", "eLife[Journal]"),
-    ("Nature Communications", "Nature communications[Journal]"),
-    ("Molecular Psychiatry", "Molecular psychiatry[Journal]"),
+    # name, [Journal] query, approx impact factor
+    ("Nature", "Nature[Journal]", 50.5),
+    ("Science", "Science[Journal]", 44.7),
+    ("Cell", "Cell[Journal]", 45.5),
+    ("Nature Neuroscience", "Nature neuroscience[Journal]", 21.2),
+    ("Neuron", "Neuron[Journal]", 16.2),
+    ("Nature Medicine", "Nature medicine[Journal]", 58.7),
+    ("Cell Reports", "Cell reports[Journal]", 7.5),
+    ("PNAS", "pnas[Journal]", 9.4),
+    ("The Lancet Neurology", "The Lancet. Neurology[Journal]", 46.5),
+    ("Brain", "Brain[Journal]", 10.6),
+    ("Journal of Neuroscience", "The Journal of neuroscience[Journal]", 4.4),
+    ("Nature Reviews Neuroscience", "Nature reviews. Neuroscience[Journal]", 28.7),
+    ("eLife", "eLife[Journal]", 6.4),
+    ("Nature Communications", "Nature communications[Journal]", 15.7),
+    ("Molecular Psychiatry", "Molecular psychiatry[Journal]", 9.6),
 ]
 
 # ---------------------------------------------------------------------------
@@ -108,6 +120,102 @@ TERMS = {
     ],
 }
 
+# ---------------------------------------------------------------------------
+# Geography: country -> (region, affiliation [ad] query). Affiliation strings
+# are messy, so a paper may match several countries; treat as indicative.
+# ---------------------------------------------------------------------------
+COUNTRIES = [
+    ("United States", "North America", '("United States"[ad] OR "USA"[ad])'),
+    ("China", "Asia", '("China"[ad] OR "P.R. China"[ad])'),
+    ("United Kingdom", "Europe",
+     '("United Kingdom"[ad] OR "England"[ad] OR "Scotland"[ad] OR "Wales"[ad])'),
+    ("Germany", "Europe", '"Germany"[ad]'),
+    ("Japan", "Asia", '"Japan"[ad]'),
+    ("France", "Europe", '"France"[ad]'),
+    ("Canada", "North America", '"Canada"[ad]'),
+    ("Italy", "Europe", '"Italy"[ad]'),
+    ("Netherlands", "Europe", '("Netherlands"[ad])'),
+    ("Switzerland", "Europe", '"Switzerland"[ad]'),
+    ("Australia", "Oceania", '"Australia"[ad]'),
+    ("Spain", "Europe", '"Spain"[ad]'),
+    ("Sweden", "Europe", '"Sweden"[ad]'),
+    ("South Korea", "Asia", '("South Korea"[ad] OR "Republic of Korea"[ad])'),
+    ("Israel", "Middle East", '"Israel"[ad]'),
+    ("Belgium", "Europe", '"Belgium"[ad]'),
+    ("Denmark", "Europe", '"Denmark"[ad]'),
+    ("Austria", "Europe", '"Austria"[ad]'),
+    ("India", "Asia", '"India"[ad]'),
+    ("Singapore", "Asia", '"Singapore"[ad]'),
+]
+
+# ---------------------------------------------------------------------------
+# Leading research groups (institutions): name -> (country, region, [ad] query).
+# Queries are chosen to be specific enough to avoid obvious false matches
+# (e.g. "University of Cambridge" not bare "Cambridge").
+# ---------------------------------------------------------------------------
+INSTITUTIONS = [
+    ("Harvard University", "United States", "North America", '"Harvard"[ad]'),
+    ("Stanford University", "United States", "North America", '"Stanford"[ad]'),
+    ("MIT", "United States", "North America",
+     '("Massachusetts Institute of Technology"[ad])'),
+    ("UC San Francisco", "United States", "North America",
+     '("University of California, San Francisco"[ad] OR "UCSF"[ad])'),
+    ("Johns Hopkins University", "United States", "North America", '"Johns Hopkins"[ad]'),
+    ("Yale University", "United States", "North America", '"Yale University"[ad]'),
+    ("Columbia University", "United States", "North America", '"Columbia University"[ad]'),
+    ("University of Pennsylvania", "United States", "North America",
+     '("University of Pennsylvania"[ad] OR "Perelman School"[ad])'),
+    ("NIH", "United States", "North America", '"National Institutes of Health"[ad]'),
+    ("Broad Institute", "United States", "North America", '"Broad Institute"[ad]'),
+    ("University of Oxford", "United Kingdom", "Europe", '"University of Oxford"[ad]'),
+    ("University of Cambridge", "United Kingdom", "Europe", '"University of Cambridge"[ad]'),
+    ("University College London", "United Kingdom", "Europe",
+     '("University College London"[ad])'),
+    ("Karolinska Institute", "Sweden", "Europe", '"Karolinska"[ad]'),
+    ("Max Planck Society", "Germany", "Europe", '"Max Planck"[ad]'),
+    ("ETH Zurich", "Switzerland", "Europe",
+     '("ETH Zurich"[ad] OR "Swiss Federal Institute of Technology"[ad])'),
+    ("University of Toronto", "Canada", "North America", '"University of Toronto"[ad]'),
+    ("University of Tokyo", "Japan", "Asia", '"University of Tokyo"[ad]'),
+    ("Tsinghua University", "China", "Asia", '"Tsinghua"[ad]'),
+    ("Peking University", "China", "Asia", '"Peking University"[ad]'),
+]
+
+# Field-of-research buckets used to profile each institution. Kept specific and
+# comparable in breadth so one generic bucket doesn't dominate every group.
+FIELDS = [
+    ("Neurodegeneration",
+     '("neurodegeneration"[tiab] OR "neurodegenerative"[tiab] OR "Alzheimer"[tiab] OR "Parkinson"[tiab])'),
+    ("Psychiatry & mental health",
+     '("depression"[tiab] OR "schizophrenia"[tiab] OR "psychiatric"[tiab] OR "bipolar"[tiab] OR "anxiety"[tiab])'),
+    ("Neuro-oncology",
+     '("glioma"[tiab] OR "glioblastoma"[tiab] OR "brain tumor"[tiab] OR "brain tumour"[tiab])'),
+    ("Genomics & omics",
+     '("genomics"[tiab] OR "transcriptomic"[tiab] OR "single-cell RNA"[tiab] OR "proteomics"[tiab] OR "epigenomic"[tiab])'),
+    ("Circuits & systems",
+     '("neural circuit"[tiab] OR "optogenetic"[tiab] OR "electrophysiology"[tiab] OR "connectome"[tiab])'),
+    ("Drug discovery & therapeutics",
+     '("drug discovery"[tiab] OR "clinical trial"[tiab] OR "therapeutic target"[tiab] '
+     'OR "small molecule"[tiab] OR "gene therapy"[tiab] OR "immunotherapy"[tiab])'),
+]
+
+# Drug-discovery / research pipeline stages. A paper can span several stages;
+# reported as a share of stage-tagged papers.
+PIPELINE = [
+    ("In silico",
+     '("in silico"[tiab] OR "computational model"[tiab] OR "molecular docking"[tiab] '
+     'OR "molecular dynamics simulation"[tiab] OR "computational modeling"[tiab])'),
+    ("In vitro",
+     '("in vitro"[tiab] OR "cell culture"[tiab] OR "cell line"[tiab] OR "organoid"[tiab] '
+     'OR "primary neurons"[tiab])'),
+    ("Animal models",
+     '("in vivo"[tiab] OR "mouse"[tiab] OR "mice"[tiab] OR "rat"[tiab] OR "zebrafish"[tiab] '
+     'OR "Drosophila"[tiab] OR "animal model"[tiab] OR "non-human primate"[tiab])'),
+    ("Clinical trials",
+     '("clinical trial"[Publication Type] OR "randomized controlled trial"[Publication Type] '
+     'OR "randomised controlled trial"[tiab] OR "phase II"[tiab] OR "phase III"[tiab])'),
+]
+
 
 class NCBIClient:
     def __init__(self, email: str, api_key: str | None, verbose: bool = True):
@@ -148,83 +256,148 @@ class NCBIClient:
         raise RuntimeError(f"giving up on query: {term}")
 
 
-def year_range_fragment(year: int) -> str:
+def ydat(year: int) -> str:
     return f'"{year}"[pdat]'
+
+
+def period_frag(y0: int, y1: int) -> str:
+    return f'("{y0}"[pdat] : "{y1}"[pdat])'
+
+
+def all_journals_or() -> str:
+    return "(" + " OR ".join(jq for _, jq, _ in JOURNALS) + ")"
+
+
+# ---- section fetchers -----------------------------------------------------
+def fetch_totals(client, years):
+    print("[1/6] Journal publication volume by year …")
+    totals = {}
+    for jname, jq, _ in JOURNALS:
+        totals[jname] = {str(y): client.count(f"{jq} AND {ydat(y)}") for y in years}
+        print(f"    {jname:<28} {sum(totals[jname].values()):>7} papers")
+    return totals
+
+
+def fetch_terms(client, y0, y1):
+    print("\n[2/6] Term frequency per journal …")
+    period = period_frag(y0, y1)
+    out = {}
+    for cat, items in TERMS.items():
+        out[cat] = {}
+        for label, tq in items:
+            out[cat][label] = {j: client.count(f"{jq} AND {tq} AND {period}")
+                               for j, jq, _ in JOURNALS}
+        print(f"    {cat} done")
+    return out
+
+
+def fetch_trends(client, years):
+    print("\n[3/6] Term trends over time …")
+    allj = all_journals_or()
+    out = {}
+    for cat, items in TERMS.items():
+        out[cat] = {}
+        for label, tq in items:
+            out[cat][label] = {str(y): client.count(f"{allj} AND {tq} AND {ydat(y)}")
+                               for y in years}
+        print(f"    {cat} done")
+    return out
+
+
+def fetch_geography(client, y0, y1):
+    """Output by country, broken down per journal so the site can filter."""
+    print("\n[4/6] Geography (author affiliations) …")
+    period = period_frag(y0, y1)
+    by_country_journal = {}
+    for cname, _region, cq in COUNTRIES:
+        by_country_journal[cname] = {
+            j: client.count(f"{jq} AND {cq} AND {period}") for j, jq, _ in JOURNALS
+        }
+        print(f"    {cname:<18} {sum(by_country_journal[cname].values()):>6}")
+    return {
+        "countries": [c for c, _, _ in COUNTRIES],
+        "regions": {c: r for c, r, _ in COUNTRIES},
+        "byCountryJournal": by_country_journal,
+    }
+
+
+def fetch_institutions(client, y0, y1, if_by_name):
+    """Leading research groups: volume, weighted impact factor, field profile."""
+    print("\n[5/6] Leading research groups …")
+    period = period_frag(y0, y1)
+    out = []
+    for name, country, region, iq in INSTITUTIONS:
+        # counts per journal -> total + volume-weighted impact factor
+        jcounts = {j: client.count(f"{jq} AND {iq} AND {period}") for j, jq, _ in JOURNALS}
+        total = sum(jcounts.values())
+        weighted_if = (
+            round(sum(jcounts[j] * if_by_name[j] for j in jcounts) / total, 1)
+            if total else 0.0
+        )
+        # field profile
+        fields = {flabel: client.count(f"{all_journals_or()} AND {iq} AND {fq} AND {period}")
+                  for flabel, fq in FIELDS}
+        dominant = max(fields, key=fields.get) if total else "—"
+        out.append({
+            "name": name, "country": country, "region": region,
+            "total": total, "impactFactor": weighted_if,
+            "fields": fields, "dominantField": dominant,
+        })
+        print(f"    {name:<26} {total:>5} papers  IF≈{weighted_if}  ({dominant})")
+    out.sort(key=lambda r: r["total"], reverse=True)
+    return out
+
+
+def fetch_pipeline(client, years, y0, y1):
+    """Drug-discovery stage classification, per journal and over time."""
+    print("\n[6/6] Drug-discovery pipeline stages …")
+    period = period_frag(y0, y1)
+    allj = all_journals_or()
+    by_journal, trend = {}, {}
+    for slabel, sq in PIPELINE:
+        by_journal[slabel] = {j: client.count(f"{jq} AND {sq} AND {period}")
+                              for j, jq, _ in JOURNALS}
+        trend[slabel] = {str(y): client.count(f"{allj} AND {sq} AND {ydat(y)}") for y in years}
+        print(f"    {slabel:<16} {sum(by_journal[slabel].values()):>6}")
+    return {
+        "stages": [s for s, _ in PIPELINE],
+        "byJournal": by_journal,
+        "trend": trend,
+    }
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Fetch PubMed neuroscience trend counts.")
-    ap.add_argument("--email", default=os.environ.get("NCBI_EMAIL", "anonymous@example.com"),
-                    help="Contact email sent to NCBI (etiquette).")
-    ap.add_argument("--api-key", default=os.environ.get("NCBI_API_KEY"),
-                    help="Optional NCBI API key (raises rate limit to 10/s).")
+    ap.add_argument("--email", default=os.environ.get("NCBI_EMAIL", "anonymous@example.com"))
+    ap.add_argument("--api-key", default=os.environ.get("NCBI_API_KEY"))
     ap.add_argument("--year-start", type=int, default=2015)
     ap.add_argument("--year-end", type=int, default=2024)
     ap.add_argument("--out", default=os.path.join("data", "publications.json"))
     args = ap.parse_args()
 
     years = list(range(args.year_start, args.year_end + 1))
+    y0, y1 = args.year_start, args.year_end
     client = NCBIClient(args.email, args.api_key)
+    if_by_name = {n: v for n, _, v in JOURNALS}
 
-    total_reqs = (
-        len(JOURNALS) * len(years)                                   # journal totals
-        + len(JOURNALS) * sum(len(v) for v in TERMS.values())        # term x journal
-        + len(years) * sum(len(v) for v in TERMS.values())           # term trends
-    )
-    print(f"Planned esearch requests: ~{total_reqs} "
-          f"(≈{total_reqs * client.delay / 60:.1f} min at current rate)\n")
-
-    # --- 1. Journal x year publication totals ------------------------------
-    totals: dict[str, dict[str, int]] = {}
-    print("[1/3] Journal publication volume by year …")
-    for jname, jq in JOURNALS:
-        totals[jname] = {}
-        for y in years:
-            c = client.count(f"{jq} AND {year_range_fragment(y)}")
-            totals[jname][str(y)] = c
-        print(f"    {jname:<28} {sum(totals[jname].values()):>7} papers "
-              f"({args.year_start}-{args.year_end})")
-
-    all_journals_or = "(" + " OR ".join(jq for _, jq in JOURNALS) + ")"
-
-    # --- 2. Term totals per journal (whole period) -------------------------
-    terms_by_journal: dict[str, dict[str, dict[str, int]]] = {}
-    period = f'("{args.year_start}"[pdat] : "{args.year_end}"[pdat])'
-    print("\n[2/3] Term frequency per journal …")
-    for cat, items in TERMS.items():
-        terms_by_journal[cat] = {}
-        for label, tq in items:
-            terms_by_journal[cat][label] = {}
-            for jname, jq in JOURNALS:
-                c = client.count(f"{jq} AND {tq} AND {period}")
-                terms_by_journal[cat][label][jname] = c
-            tot = sum(terms_by_journal[cat][label].values())
-            print(f"    {cat:<12} {label:<26} {tot:>6}")
-
-    # --- 3. Term trends over time (across all tracked journals) ------------
-    term_trends: dict[str, dict[str, dict[str, int]]] = {}
-    print("\n[3/3] Term trends over time (all tracked journals) …")
-    for cat, items in TERMS.items():
-        term_trends[cat] = {}
-        for label, tq in items:
-            term_trends[cat][label] = {}
-            for y in years:
-                c = client.count(f"{all_journals_or} AND {tq} AND {year_range_fragment(y)}")
-                term_trends[cat][label][str(y)] = c
-        print(f"    {cat} done")
+    totals = fetch_totals(client, years)
+    terms_by_journal = fetch_terms(client, y0, y1)
+    term_trends = fetch_trends(client, years)
+    geography = fetch_geography(client, y0, y1)
+    institutions = fetch_institutions(client, y0, y1, if_by_name)
+    pipeline = fetch_pipeline(client, years, y0, y1)
 
     dataset = {
         "meta": {
             "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
             "source": "PubMed / NCBI E-utilities",
-            "yearStart": args.year_start,
-            "yearEnd": args.year_end,
-            "note": ("Counts are PubMed Title/Abstract matches per journal per year. "
-                     "A paper may match several terms. Recent years may still be "
-                     "accruing indexed records."),
+            "yearStart": y0, "yearEnd": y1,
+            "note": ("Counts are PubMed Title/Abstract or affiliation matches per journal "
+                     "per year. A paper may match several terms/countries/stages. Impact "
+                     "factors are approximate JCR estimates for ranking only."),
             "requests": client.requests,
         },
-        "journals": [n for n, _ in JOURNALS],
+        "journals": [n for n, _, _ in JOURNALS],
         "years": years,
         "categoryLabels": {
             "keywords": "Keywords & Methods",
@@ -233,9 +406,13 @@ def main() -> int:
             "topics": "Research Topics",
         },
         "categories": {cat: [lbl for lbl, _ in items] for cat, items in TERMS.items()},
+        "journalMeta": {n: {"impactFactor": v} for n, _, v in JOURNALS},
         "totals": totals,
         "termsByJournal": terms_by_journal,
         "termTrends": term_trends,
+        "geography": geography,
+        "institutions": institutions,
+        "pipeline": pipeline,
     }
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)

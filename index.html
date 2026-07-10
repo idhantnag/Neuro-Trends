@@ -68,11 +68,26 @@
 
     <!-- Journal comparison -->
     <section class="card chart-card">
-      <div class="card-head">
-        <h2>Compare journals</h2>
-        <p class="sub">Total indexed articles per journal — click a bar to filter the dashboard by that journal.</p>
+      <div class="card-head with-actions">
+        <div>
+          <h2>Compare journals</h2>
+          <p class="sub">Total indexed articles per journal — click a bar to filter the dashboard by that journal.</p>
+        </div>
+        <div class="seg" id="journalSort" role="group" aria-label="Sort journals">
+          <button class="seg-btn active" data-sort="output">By output</button>
+          <button class="seg-btn" data-sort="impact">By impact factor</button>
+        </div>
       </div>
       <div class="chart-box tall"><canvas id="journalChart"></canvas></div>
+    </section>
+
+    <!-- Impact factor -->
+    <section class="card chart-card">
+      <div class="card-head">
+        <h2>Output vs. impact factor</h2>
+        <p class="sub">Each bubble is a journal — horizontal = total articles, vertical = approximate Journal Impact Factor (JCR).</p>
+      </div>
+      <div class="chart-box tall"><canvas id="impactChart"></canvas></div>
     </section>
 
     <!-- Category explorer -->
@@ -95,6 +110,61 @@
         <p class="sub" id="trendSub">Rising &amp; falling themes across all 15 tracked journals</p>
       </div>
       <div class="chart-box tall"><canvas id="trendChart"></canvas></div>
+    </section>
+
+    <!-- Research groups -->
+    <section class="card chart-card">
+      <div class="card-head with-actions">
+        <div>
+          <h2>Research groups</h2>
+          <p class="sub" id="groupsSub">Where the work comes from — by geography, output and impact</p>
+        </div>
+        <div class="seg" id="groupsView" role="group" aria-label="Research group view">
+          <button class="seg-btn active" data-view="geo">By location</button>
+          <button class="seg-btn" data-view="inst">Leading institutions</button>
+        </div>
+      </div>
+
+      <!-- geography view -->
+      <div id="geoView">
+        <div class="chart-box tall"><canvas id="geoChart"></canvas></div>
+        <div class="legend" id="regionLegend"></div>
+      </div>
+
+      <!-- institutions view -->
+      <div id="instView" hidden>
+        <div class="inst-controls">
+          <div class="seg small" id="instSort" role="group" aria-label="Sort institutions">
+            <button class="seg-btn active" data-sort="total">By output</button>
+            <button class="seg-btn" data-sort="impactFactor">By impact factor</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="instTable">
+            <thead>
+              <tr>
+                <th>#</th><th>Institution</th><th>Location</th>
+                <th class="num">Articles</th><th class="num">Impact factor</th><th>Primary field</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="legend" id="regionLegend2"></div>
+      </div>
+    </section>
+
+    <!-- Drug discovery pipeline -->
+    <section class="card chart-card">
+      <div class="card-head">
+        <h2>Drug-discovery pipeline stage</h2>
+        <p class="sub" id="pipelineSub">Where papers sit on the discovery path: in silico → in vitro → animal models → clinical trials</p>
+      </div>
+      <div class="split">
+        <div class="chart-box tall"><canvas id="pipelineChart"></canvas></div>
+        <div class="chart-box tall"><canvas id="pipelineTrendChart"></canvas></div>
+      </div>
+      <p class="fine-print">Stages are inferred from Title/Abstract cues and publication type; a single paper can span several stages, so shares reflect stage-tagged mentions rather than a strict one-paper-one-stage split.</p>
     </section>
 
   </main>
