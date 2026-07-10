@@ -511,6 +511,10 @@
     }
     const stageVal = $("#paperStage").value;  // stage label
     if (stageVal && data.queries.pipeline[stageVal]) parts.push(data.queries.pipeline[stageVal]);
+    const countryVal = $("#paperCountry").value;
+    if (countryVal && data.queries.countries[countryVal]) parts.push(data.queries.countries[countryVal]);
+    const instVal = $("#paperInstitution").value;
+    if (instVal && data.queries.institutions[instVal]) parts.push(data.queries.institutions[instVal]);
     const y0 = data.years[0], y1 = data.years[data.years.length - 1];
     parts.push(`("${y0}"[pdat] : "${y1}"[pdat])`);
     return parts.join(" AND ");
@@ -527,7 +531,9 @@
     const jlabel = state.journal === ALL ? "all 15 journals" : state.journal;
     const termTxt = $("#paperTerm").selectedOptions[0].textContent;
     const stageTxt = $("#paperStage").value ? ` · ${$("#paperStage").value}` : "";
-    $("#paperScope").innerHTML = `Showing <strong>${jlabel}</strong> · ${termTxt}${stageTxt}`;
+    const locBits = [$("#paperCountry").value, $("#paperInstitution").value].filter(Boolean);
+    const locTxt = locBits.length ? ` · ${locBits.join(" · ")}` : "";
+    $("#paperScope").innerHTML = `Showing <strong>${jlabel}</strong> · ${termTxt}${stageTxt}${locTxt}`;
 
     if (paperAbort) paperAbort.abort();
     paperAbort = new AbortController();
@@ -652,9 +658,15 @@
       const opt = document.createElement("option");
       opt.value = s; opt.textContent = s; stageSel.appendChild(opt);
     });
-    termSel.addEventListener("change", schedulePaperSearch);
-    stageSel.addEventListener("change", schedulePaperSearch);
-    $("#paperSort").addEventListener("change", schedulePaperSearch);
+    const fillSelect = (sel, names) => names.slice().sort().forEach((n) => {
+      const opt = document.createElement("option");
+      opt.value = n; opt.textContent = n; sel.appendChild(opt);
+    });
+    fillSelect($("#paperCountry"), Object.keys(data.queries.countries));
+    fillSelect($("#paperInstitution"), Object.keys(data.queries.institutions));
+
+    ["#paperTerm", "#paperStage", "#paperCountry", "#paperInstitution", "#paperSort"]
+      .forEach((sel) => $(sel).addEventListener("change", schedulePaperSearch));
     $("#paperSearch").addEventListener("click", runPaperSearch);
   }
 

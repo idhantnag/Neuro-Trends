@@ -412,6 +412,8 @@ def main() -> int:
             "journals": {n: jq for n, jq, _ in JOURNALS},
             "terms": {cat: {lbl: tq for lbl, tq in items} for cat, items in TERMS.items()},
             "pipeline": {s: sq for s, sq in PIPELINE},
+            "countries": {c: cq for c, _r, cq in COUNTRIES},
+            "institutions": {n: iq for n, _c, _r, iq in INSTITUTIONS},
         },
         "journalMeta": {n: {"impactFactor": v} for n, _, v in JOURNALS},
         "totals": totals,
