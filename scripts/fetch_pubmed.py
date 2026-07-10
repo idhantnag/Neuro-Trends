@@ -406,6 +406,13 @@ def main() -> int:
             "topics": "Research Topics",
         },
         "categories": {cat: [lbl for lbl, _ in items] for cat, items in TERMS.items()},
+        # Raw PubMed query fragments so the website can compose identical live
+        # searches in the browser (papers browser feature).
+        "queries": {
+            "journals": {n: jq for n, jq, _ in JOURNALS},
+            "terms": {cat: {lbl: tq for lbl, tq in items} for cat, items in TERMS.items()},
+            "pipeline": {s: sq for s, sq in PIPELINE},
+        },
         "journalMeta": {n: {"impactFactor": v} for n, _, v in JOURNALS},
         "totals": totals,
         "termsByJournal": terms_by_journal,

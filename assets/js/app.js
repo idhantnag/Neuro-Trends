@@ -146,6 +146,7 @@
           state.journal = state.journal === clicked ? ALL : clicked;
           $("#journalSelect").value = state.journal;
           renderAll();
+          schedulePaperSearch();
         },
       }),
     };
@@ -216,6 +217,10 @@
       options: baseOptions({
         indexAxis: "y",
         plugins: { legend: { display: false }, tooltip: baseOptions().plugins.tooltip },
+        onClick: (_e, els) => {
+          if (!els.length) return;
+          drillToPapers(state.category, rows[els[0].index].label);
+        },
       }),
     };
     upsert("terms", ctx, cfg);
@@ -452,7 +457,7 @@
       const opt = document.createElement("option");
       opt.value = j; opt.textContent = j; sel.appendChild(opt);
     });
-    sel.addEventListener("change", () => { state.journal = sel.value; renderAll(); });
+    sel.addEventListener("change", () => { state.journal = sel.value; renderAll(); schedulePaperSearch(); });
 
     const tabs = $("#categoryTabs");
     Object.keys(data.categories).forEach((cat, i) => {
@@ -482,6 +487,175 @@
     $("#periodLabel").textContent = `${data.years[0]}–${data.years[data.years.length - 1]}`;
     const genDate = data.meta.generated ? data.meta.generated.slice(0, 10) : "—";
     $("#sourceNote").innerHTML = `Source: <strong>${data.meta.source}</strong><br>Updated ${genDate} · ${fmt(data.meta.requests || 0)} PubMed queries`;
+  }
+
+  // ---- live papers browser (PubMed E-utilities from the browser) ----------
+  const EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils";
+  let paperAbort = null;
+  let paperDebounce = null;
+
+  function allJournalsQuery() {
+    const jq = state.data.queries.journals;
+    return "(" + Object.values(jq).join(" OR ") + ")";
+  }
+
+  function composePaperQuery() {
+    const { data, journal } = state;
+    const parts = [journal === ALL ? allJournalsQuery() : data.queries.journals[journal]];
+    const termVal = $("#paperTerm").value;   // "category|label"
+    if (termVal) {
+      const [cat, label] = termVal.split("|");
+      if (data.queries.terms[cat] && data.queries.terms[cat][label]) {
+        parts.push(data.queries.terms[cat][label]);
+      }
+    }
+    const stageVal = $("#paperStage").value;  // stage label
+    if (stageVal && data.queries.pipeline[stageVal]) parts.push(data.queries.pipeline[stageVal]);
+    const y0 = data.years[0], y1 = data.years[data.years.length - 1];
+    parts.push(`("${y0}"[pdat] : "${y1}"[pdat])`);
+    return parts.join(" AND ");
+  }
+
+  function schedulePaperSearch() {
+    clearTimeout(paperDebounce);
+    paperDebounce = setTimeout(runPaperSearch, 250);
+  }
+
+  async function runPaperSearch() {
+    const status = $("#paperStatus");
+    const results = $("#paperResults");
+    const jlabel = state.journal === ALL ? "all 15 journals" : state.journal;
+    const termTxt = $("#paperTerm").selectedOptions[0].textContent;
+    const stageTxt = $("#paperStage").value ? ` · ${$("#paperStage").value}` : "";
+    $("#paperScope").innerHTML = `Showing <strong>${jlabel}</strong> · ${termTxt}${stageTxt}`;
+
+    if (paperAbort) paperAbort.abort();
+    paperAbort = new AbortController();
+    const signal = paperAbort.signal;
+
+    status.innerHTML = `<span class="spinner sm"></span> Searching PubMed…`;
+    results.innerHTML = "";
+    try {
+      const query = composePaperQuery();
+      const sort = $("#paperSort").value === "relevance" ? "relevance" : "date";
+      const esUrl = `${EUTILS}/esearch.fcgi?db=pubmed&retmode=json&retmax=20&sort=${sort}`
+        + `&term=${encodeURIComponent(query)}&tool=neuro-lit-trends&email=anonymous@example.com`;
+      const es = await fetch(esUrl, { signal }).then((r) => r.json());
+      const ids = (es.esearchresult && es.esearchresult.idlist) || [];
+      const total = es.esearchresult ? Number(es.esearchresult.count) : 0;
+      if (!ids.length) {
+        status.textContent = "No papers matched these filters.";
+        return;
+      }
+      const efUrl = `${EUTILS}/efetch.fcgi?db=pubmed&retmode=xml&id=${ids.join(",")}`
+        + `&tool=neuro-lit-trends&email=anonymous@example.com`;
+      const xml = await fetch(efUrl, { signal }).then((r) => r.text());
+      const papers = parseArticles(xml);
+      status.innerHTML = `<strong>${fmt(total)}</strong> papers match — showing the ${papers.length} most ${sort === "date" ? "recent" : "relevant"}.`;
+      renderPaperCards(papers);
+    } catch (err) {
+      if (err.name === "AbortError") return;
+      status.innerHTML = `Couldn't reach PubMed (${err.message}). Please retry in a moment.`;
+    }
+  }
+
+  function textOf(node) { return node ? (node.textContent || "").trim() : ""; }
+
+  function parseArticles(xmlText) {
+    const doc = new DOMParser().parseFromString(xmlText, "application/xml");
+    const out = [];
+    doc.querySelectorAll("PubmedArticle").forEach((art) => {
+      const pmid = textOf(art.querySelector("MedlineCitation > PMID"));
+      const title = textOf(art.querySelector("Article > ArticleTitle")) || "(untitled)";
+      const journal = textOf(art.querySelector("Journal > Title"))
+        || textOf(art.querySelector("Journal ISOAbbreviation"));
+      const y = textOf(art.querySelector("Article JournalIssue PubDate Year"))
+        || textOf(art.querySelector("Article JournalIssue PubDate MedlineDate"));
+      const m = textOf(art.querySelector("Article JournalIssue PubDate Month"));
+      // DOI scoped to the article's own id list (not references)
+      let doi = "";
+      art.querySelectorAll("PubmedData > ArticleIdList > ArticleId").forEach((a) => {
+        if (a.getAttribute("IdType") === "doi") doi = textOf(a);
+      });
+
+      const authorNodes = [...art.querySelectorAll("Article > AuthorList > Author")]
+        .filter((a) => a.querySelector("LastName"));
+      const authors = authorNodes.map((a) => {
+        const last = textOf(a.querySelector("LastName"));
+        const init = textOf(a.querySelector("Initials"));
+        const affs = [...a.querySelectorAll("AffiliationInfo > Affiliation")].map(textOf);
+        const affText = affs.join(" ");
+        const emails = (affText.match(/[\w.+-]+@[\w-]+\.[A-Za-z][\w.-]*[A-Za-z]/g) || [])
+          .map((e) => e.replace(/[.,;]+$/, ""));
+        return { name: `${last} ${init}`.trim(), aff: affs[0] || "", email: emails[0] || "" };
+      });
+
+      const first = authors[0];
+      const senior = authors[authors.length - 1];
+      const corresponding = authors.filter((a) => a.email);
+      out.push({ pmid, title, journal, year: y, month: m, doi, first, senior, corresponding, count: authors.length });
+    });
+    return out;
+  }
+
+  function renderPaperCards(papers) {
+    const results = $("#paperResults");
+    results.innerHTML = papers.map((p) => {
+      const url = `https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/`;
+      const date = [p.month, p.year].filter(Boolean).join(" ");
+      const authorLine = p.count > 1
+        ? `${p.first ? p.first.name : ""} … <strong>${p.senior ? p.senior.name : ""}</strong>`
+        : `<strong>${p.senior ? p.senior.name : ""}</strong>`;
+      const piAff = p.senior && p.senior.aff ? `<div class="paper-aff">${p.senior.aff}</div>` : "";
+      // dedupe corresponding emails
+      const seen = new Set();
+      const contacts = p.corresponding.filter((c) => !seen.has(c.email) && seen.add(c.email))
+        .map((c) => `<a class="contact" href="mailto:${c.email}" title="Email as published on the paper">✉ ${c.name} &lt;${c.email}&gt;</a>`)
+        .join("");
+      const doiLink = p.doi ? ` · <a href="https://doi.org/${p.doi}" target="_blank" rel="noopener">DOI</a>` : "";
+      return `
+        <article class="paper">
+          <a class="paper-title" href="${url}" target="_blank" rel="noopener">${p.title}</a>
+          <div class="paper-meta"><span class="paper-journal">${p.journal || ""}</span>${date ? " · " + date : ""}
+            · <a href="${url}" target="_blank" rel="noopener">PubMed</a>${doiLink}</div>
+          <div class="paper-authors"><span class="pi-label">Lab / senior author:</span> ${authorLine} <span class="acount">(${p.count} author${p.count === 1 ? "" : "s"})</span></div>
+          ${piAff}
+          ${contacts ? `<div class="paper-contacts">${contacts}</div>`
+            : `<div class="paper-contacts muted">No correspondence email published on this record.</div>`}
+        </article>`;
+    }).join("");
+  }
+
+  function drillToPapers(category, label) {
+    const termSel = $("#paperTerm");
+    termSel.value = `${category}|${label}`;
+    if (termSel.value !== `${category}|${label}`) termSel.value = "";  // fallback
+    $("#papersSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    runPaperSearch();
+  }
+
+  function buildPaperControls() {
+    const { data } = state;
+    const termSel = $("#paperTerm");
+    Object.keys(data.categories).forEach((cat) => {
+      const og = document.createElement("optgroup");
+      og.label = data.categoryLabels[cat];
+      data.categories[cat].forEach((label) => {
+        const opt = document.createElement("option");
+        opt.value = `${cat}|${label}`; opt.textContent = label;
+        og.appendChild(opt);
+      });
+      termSel.appendChild(og);
+    });
+    const stageSel = $("#paperStage");
+    data.pipeline.stages.forEach((s) => {
+      const opt = document.createElement("option");
+      opt.value = s; opt.textContent = s; stageSel.appendChild(opt);
+    });
+    termSel.addEventListener("change", schedulePaperSearch);
+    stageSel.addEventListener("change", schedulePaperSearch);
+    $("#paperSort").addEventListener("change", schedulePaperSearch);
+    $("#paperSearch").addEventListener("click", runPaperSearch);
   }
 
   function segGroup(sel, attr, onChange) {
@@ -522,7 +696,9 @@
         state.category = Object.keys(data.categories)[0];
         document.getElementById("app").setAttribute("aria-busy", "false");
         buildControls();
+        buildPaperControls();
         renderAll();
+        runPaperSearch();
       })
       .catch((err) => showError(err.message));
   }

@@ -101,6 +101,41 @@
         <div class="chart-box tall"><canvas id="termChart"></canvas></div>
         <div class="chart-box tall"><canvas id="shareChart"></canvas></div>
       </div>
+      <p class="fine-print">Tip: click any bar to pull up the actual papers behind it in the browser below.</p>
+    </section>
+
+    <!-- Papers browser -->
+    <section class="card chart-card" id="papersSection">
+      <div class="card-head">
+        <h2>Browse the papers</h2>
+        <p class="sub">Live results from PubMed for your current filters — with the senior/corresponding author (lab PI) and, where the authors published one, a correspondence email.</p>
+      </div>
+
+      <div class="paper-filters">
+        <div class="control">
+          <label for="paperTerm">Topic / term</label>
+          <select id="paperTerm"><option value="">Any topic</option></select>
+        </div>
+        <div class="control">
+          <label for="paperStage">Pipeline stage</label>
+          <select id="paperStage"><option value="">Any stage</option></select>
+        </div>
+        <div class="control">
+          <label for="paperSort">Sort by</label>
+          <select id="paperSort">
+            <option value="date">Most recent</option>
+            <option value="relevance">Best match</option>
+          </select>
+        </div>
+        <button id="paperSearch" class="btn-primary">Find papers</button>
+      </div>
+      <p class="paper-scope" id="paperScope"></p>
+
+      <div id="paperStatus" class="paper-status"></div>
+      <div id="paperResults" class="paper-results"></div>
+      <p class="fine-print" id="paperNote">
+        Correspondence emails are shown exactly as the authors published them on each paper, for scholarly contact about that work. They are surfaced per paper — this tracker does not compile or export contact lists.
+      </p>
     </section>
 
     <!-- Trends over time -->

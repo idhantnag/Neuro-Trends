@@ -2248,5 +2248,77 @@
         "2024": 408
       }
     }
+  },
+  "queries": {
+    "journals": {
+      "Nature": "Nature[Journal]",
+      "Science": "Science[Journal]",
+      "Cell": "Cell[Journal]",
+      "Nature Neuroscience": "Nature neuroscience[Journal]",
+      "Neuron": "Neuron[Journal]",
+      "Nature Medicine": "Nature medicine[Journal]",
+      "Cell Reports": "Cell reports[Journal]",
+      "PNAS": "pnas[Journal]",
+      "The Lancet Neurology": "The Lancet. Neurology[Journal]",
+      "Brain": "Brain[Journal]",
+      "Journal of Neuroscience": "The Journal of neuroscience[Journal]",
+      "Nature Reviews Neuroscience": "Nature reviews. Neuroscience[Journal]",
+      "eLife": "eLife[Journal]",
+      "Nature Communications": "Nature communications[Journal]",
+      "Molecular Psychiatry": "Molecular psychiatry[Journal]"
+    },
+    "terms": {
+      "keywords": {
+        "Optogenetics": "(\"optogenetics\"[tiab] OR \"optogenetic\"[tiab])",
+        "Single-cell sequencing": "(\"single-cell RNA\"[tiab] OR \"scRNA-seq\"[tiab] OR \"single cell sequencing\"[tiab])",
+        "Connectomics": "(\"connectome\"[tiab] OR \"connectomics\"[tiab])",
+        "Synaptic plasticity": "\"synaptic plasticity\"[tiab]",
+        "Neuroinflammation": "(\"neuroinflammation\"[tiab] OR \"neuroinflammatory\"[tiab])",
+        "CRISPR": "\"CRISPR\"[tiab]",
+        "Organoids": "(\"organoid\"[tiab] OR \"organoids\"[tiab])",
+        "Machine learning": "(\"machine learning\"[tiab] OR \"deep learning\"[tiab])",
+        "Functional MRI": "(\"fMRI\"[tiab] OR \"functional MRI\"[tiab] OR \"functional magnetic resonance\"[tiab])",
+        "Gut-brain axis": "(\"gut-brain\"[tiab] OR \"gut microbiome\"[tiab])",
+        "Biomarkers": "(\"biomarker\"[tiab] OR \"biomarkers\"[tiab])",
+        "Neural circuits": "(\"neural circuit\"[tiab] OR \"neural circuits\"[tiab])"
+      },
+      "diseases": {
+        "Alzheimer's disease": "\"Alzheimer\"[tiab]",
+        "Parkinson's disease": "\"Parkinson\"[tiab]",
+        "Epilepsy": "(\"epilepsy\"[tiab] OR \"seizure\"[tiab])",
+        "Multiple sclerosis": "\"multiple sclerosis\"[tiab]",
+        "Depression": "(\"major depressive\"[tiab] OR \"depression\"[tiab])",
+        "Schizophrenia": "\"schizophrenia\"[tiab]",
+        "Autism": "(\"autism\"[tiab] OR \"autistic\"[tiab])",
+        "Stroke": "\"stroke\"[tiab]",
+        "Glioma / Glioblastoma": "(\"glioblastoma\"[tiab] OR \"glioma\"[tiab])",
+        "ALS": "\"amyotrophic lateral sclerosis\"[tiab]"
+      },
+      "therapeutics": {
+        "Gene therapy": "\"gene therapy\"[tiab]",
+        "Deep brain stimulation": "\"deep brain stimulation\"[tiab]",
+        "Monoclonal antibody": "(\"monoclonal antibody\"[tiab] OR \"monoclonal antibodies\"[tiab])",
+        "Psychedelics": "(\"psychedelic\"[tiab] OR \"psilocybin\"[tiab] OR \"ketamine\"[tiab])",
+        "Stem cell therapy": "(\"stem cell therapy\"[tiab] OR \"stem cells\"[tiab])",
+        "Small molecule": "\"small molecule\"[tiab]",
+        "RNA therapeutics": "(\"antisense oligonucleotide\"[tiab] OR \"RNA therapeutic\"[tiab] OR \"siRNA\"[tiab])",
+        "Immunotherapy": "\"immunotherapy\"[tiab]",
+        "Vaccine": "(\"vaccine\"[tiab] OR \"vaccination\"[tiab])"
+      },
+      "topics": {
+        "Neurodegeneration": "(\"neurodegeneration\"[tiab] OR \"neurodegenerative\"[tiab])",
+        "Neurodevelopment": "(\"neurodevelopment\"[tiab] OR \"neurodevelopmental\"[tiab])",
+        "Cognition & behavior": "(\"cognition\"[tiab] OR \"behaviour\"[tiab] OR \"behavior\"[tiab] OR \"memory\"[tiab])",
+        "Sensory systems": "(\"auditory\"[tiab] OR \"visual cortex\"[tiab] OR \"sensory\"[tiab])",
+        "Molecular neuroscience": "(\"gene expression\"[tiab] OR \"transcriptomics\"[tiab])",
+        "Brain-computer interface": "(\"brain-computer interface\"[tiab] OR \"neural prosthesis\"[tiab])"
+      }
+    },
+    "pipeline": {
+      "In silico": "(\"in silico\"[tiab] OR \"computational model\"[tiab] OR \"molecular docking\"[tiab] OR \"molecular dynamics simulation\"[tiab] OR \"computational modeling\"[tiab])",
+      "In vitro": "(\"in vitro\"[tiab] OR \"cell culture\"[tiab] OR \"cell line\"[tiab] OR \"organoid\"[tiab] OR \"primary neurons\"[tiab])",
+      "Animal models": "(\"in vivo\"[tiab] OR \"mouse\"[tiab] OR \"mice\"[tiab] OR \"rat\"[tiab] OR \"zebrafish\"[tiab] OR \"Drosophila\"[tiab] OR \"animal model\"[tiab] OR \"non-human primate\"[tiab])",
+      "Clinical trials": "(\"clinical trial\"[Publication Type] OR \"randomized controlled trial\"[Publication Type] OR \"randomised controlled trial\"[tiab] OR \"phase II\"[tiab] OR \"phase III\"[tiab])"
+    }
   }
 }

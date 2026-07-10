@@ -33,6 +33,11 @@ so it hosts for free on **GitHub Pages**.
 - 🧪 **Drug-discovery pipeline stage** — every paper classified along the discovery
   path (**in silico → in vitro → animal models → clinical trials**), as a per-journal
   distribution plus a field-wide trend over time.
+- 📰 **Browse the papers** — a live PubMed search that reflects your current filters
+  (journal + topic/term + pipeline stage). Each result links to PubMed/DOI and lists
+  the **senior/corresponding author (lab PI)** with their affiliation and, where the
+  authors published one, a **correspondence email** for scholarly contact. Click any
+  bar in the category charts to jump straight to the papers behind it.
 - 🎛️ **Journal filter** applied across the whole dashboard.
 - 🌗 Light / dark theme, responsive layout.
 
@@ -96,7 +101,14 @@ Add an `NCBI_API_KEY` repository secret to speed it up.
   shares reflect stage-tagged mentions rather than a strict one-paper-one-stage split.
 - Affiliation strings are messy, so country/institution counts are indicative.
 - The most recent year may still be accruing indexed records in PubMed.
-- Journal names are matched via PubMed's `[Journal]` field.
+- Journal names are matched via PubMed's `[Journal]` field, which can occasionally
+  include a closely-named sibling journal (~1% for common titles like *Nature*).
+- **Browse-the-papers** queries PubMed live from the browser (NCBI E-utilities, which
+  permit CORS); no paper data is bundled, so results are always current.
+- **Correspondence emails** are shown per paper, exactly as the authors published them
+  on that article, for the purpose they were published (scholarly contact about the
+  work). The tracker surfaces them one paper at a time and deliberately does **not**
+  compile, rank, or export contact lists of researchers.
 
 ## License
 
