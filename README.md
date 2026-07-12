@@ -1,4 +1,4 @@
-# 🧠 NeuroTrends
+# NeuroTrends
 
 Link to Site: https://idhantnag.github.io/Neuro-Trends/
 
@@ -17,31 +17,30 @@ so it hosts for free on **GitHub Pages**.
 
 ## Features
 
-- 📈 **Publication volume over time** for each journal (2015–2024).
-- 🏛️ **Journal comparison** — total output of all 15 journals, sortable by output or
+- **Publication volume over time** for each journal (2015–2024).
+- **Journal comparison** — total output of all 15 journals, sortable by output or
   impact factor; click a bar to filter.
-- ⭐ **Output vs. impact factor** bubble chart — see which venues are high-volume vs
+- **Output vs. impact factor** bubble chart — see which venues are high-volume vs
   high-prestige, with papers organized by approximate Journal Impact Factor (JCR).
-- 🔬 **Category explorer** with four lenses:
+- **Category explorer** with four lenses:
   - **Keywords & Methods** (optogenetics, single-cell sequencing, CRISPR, fMRI, …)
   - **Diseases & Disorders** (Alzheimer's, Parkinson's, epilepsy, glioma, …)
   - **Therapeutics & Interventions** (gene therapy, DBS, psychedelics, immunotherapy, …)
   - **Research Topics** (neurodegeneration, neurodevelopment, cognition, BCI, …)
-- ⏱️ **Trends over time** — rising and falling themes across the whole journal set.
-- 🌍 **Research groups** — where the work comes from:
+- **Trends over time** — rising and falling themes across the whole journal set.
+- **Research groups** — where the work comes from:
   - **By location** — output by country (author affiliations), colored by region.
   - **Leading institutions** — a sortable table of 20 top research groups with their
     location, output volume, volume-weighted impact factor, and primary field.
-- 🧪 **Drug-discovery pipeline stage** — every paper classified along the discovery
+- **Drug-discovery pipeline stage** — every paper classified along the discovery
   path (**in silico → in vitro → animal models → clinical trials**), as a per-journal
   distribution plus a field-wide trend over time.
-- 📰 **Browse the papers** — a live PubMed search that reflects your current filters
+- **Browse the papers** — a live PubMed search that reflects your current filters
   (journal + topic/term + pipeline stage + country + institution). Each result links to PubMed/DOI and lists
   the **senior/corresponding author (lab PI)** with their affiliation and, where the
   authors published one, a **correspondence email** for scholarly contact. Click any
   bar in the category charts to jump straight to the papers behind it.
-- 🎛️ **Journal filter** applied across the whole dashboard.
-- 🌗 Light / dark theme, responsive layout.
+- **Journal filter** applied across the whole dashboard.
 
 ## The 15 tracked journals
 
