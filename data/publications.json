@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated": "2026-07-08T13:19:23+00:00",
+    "generated": "2026-08-01T11:25:24+00:00",
     "source": "PubMed / NCBI E-utilities",
     "yearStart": 2015,
     "yearEnd": 2024,
     "note": "Counts are PubMed Title/Abstract or affiliation matches per journal per year. A paper may match several terms/countries/stages. Impact factors are approximate JCR estimates for ranking only.",
-    "requests": 2015
+    "requests": 1895
   },
   "journals": [
     "Nature",
@@ -88,6 +88,169 @@
       "Molecular neuroscience",
       "Brain-computer interface"
     ]
+  },
+  "queries": {
+    "journals": {
+      "Nature": "Nature[Journal]",
+      "Science": "Science[Journal]",
+      "Cell": "Cell[Journal]",
+      "Nature Neuroscience": "Nature neuroscience[Journal]",
+      "Neuron": "Neuron[Journal]",
+      "Nature Medicine": "Nature medicine[Journal]",
+      "Cell Reports": "Cell reports[Journal]",
+      "PNAS": "pnas[Journal]",
+      "The Lancet Neurology": "The Lancet. Neurology[Journal]",
+      "Brain": "Brain[Journal]",
+      "Journal of Neuroscience": "The Journal of neuroscience[Journal]",
+      "Nature Reviews Neuroscience": "Nature reviews. Neuroscience[Journal]",
+      "eLife": "eLife[Journal]",
+      "Nature Communications": "Nature communications[Journal]",
+      "Molecular Psychiatry": "Molecular psychiatry[Journal]"
+    },
+    "terms": {
+      "keywords": {
+        "Optogenetics": "(\"optogenetics\"[tiab] OR \"optogenetic\"[tiab])",
+        "Single-cell sequencing": "(\"single-cell RNA\"[tiab] OR \"scRNA-seq\"[tiab] OR \"single cell sequencing\"[tiab])",
+        "Connectomics": "(\"connectome\"[tiab] OR \"connectomics\"[tiab])",
+        "Synaptic plasticity": "\"synaptic plasticity\"[tiab]",
+        "Neuroinflammation": "(\"neuroinflammation\"[tiab] OR \"neuroinflammatory\"[tiab])",
+        "CRISPR": "\"CRISPR\"[tiab]",
+        "Organoids": "(\"organoid\"[tiab] OR \"organoids\"[tiab])",
+        "Machine learning": "(\"machine learning\"[tiab] OR \"deep learning\"[tiab])",
+        "Functional MRI": "(\"fMRI\"[tiab] OR \"functional MRI\"[tiab] OR \"functional magnetic resonance\"[tiab])",
+        "Gut-brain axis": "(\"gut-brain\"[tiab] OR \"gut microbiome\"[tiab])",
+        "Biomarkers": "(\"biomarker\"[tiab] OR \"biomarkers\"[tiab])",
+        "Neural circuits": "(\"neural circuit\"[tiab] OR \"neural circuits\"[tiab])"
+      },
+      "diseases": {
+        "Alzheimer's disease": "\"Alzheimer\"[tiab]",
+        "Parkinson's disease": "\"Parkinson\"[tiab]",
+        "Epilepsy": "(\"epilepsy\"[tiab] OR \"seizure\"[tiab])",
+        "Multiple sclerosis": "\"multiple sclerosis\"[tiab]",
+        "Depression": "(\"major depressive\"[tiab] OR \"depression\"[tiab])",
+        "Schizophrenia": "\"schizophrenia\"[tiab]",
+        "Autism": "(\"autism\"[tiab] OR \"autistic\"[tiab])",
+        "Stroke": "\"stroke\"[tiab]",
+        "Glioma / Glioblastoma": "(\"glioblastoma\"[tiab] OR \"glioma\"[tiab])",
+        "ALS": "\"amyotrophic lateral sclerosis\"[tiab]"
+      },
+      "therapeutics": {
+        "Gene therapy": "\"gene therapy\"[tiab]",
+        "Deep brain stimulation": "\"deep brain stimulation\"[tiab]",
+        "Monoclonal antibody": "(\"monoclonal antibody\"[tiab] OR \"monoclonal antibodies\"[tiab])",
+        "Psychedelics": "(\"psychedelic\"[tiab] OR \"psilocybin\"[tiab] OR \"ketamine\"[tiab])",
+        "Stem cell therapy": "(\"stem cell therapy\"[tiab] OR \"stem cells\"[tiab])",
+        "Small molecule": "\"small molecule\"[tiab]",
+        "RNA therapeutics": "(\"antisense oligonucleotide\"[tiab] OR \"RNA therapeutic\"[tiab] OR \"siRNA\"[tiab])",
+        "Immunotherapy": "\"immunotherapy\"[tiab]",
+        "Vaccine": "(\"vaccine\"[tiab] OR \"vaccination\"[tiab])"
+      },
+      "topics": {
+        "Neurodegeneration": "(\"neurodegeneration\"[tiab] OR \"neurodegenerative\"[tiab])",
+        "Neurodevelopment": "(\"neurodevelopment\"[tiab] OR \"neurodevelopmental\"[tiab])",
+        "Cognition & behavior": "(\"cognition\"[tiab] OR \"behaviour\"[tiab] OR \"behavior\"[tiab] OR \"memory\"[tiab])",
+        "Sensory systems": "(\"auditory\"[tiab] OR \"visual cortex\"[tiab] OR \"sensory\"[tiab])",
+        "Molecular neuroscience": "(\"gene expression\"[tiab] OR \"transcriptomics\"[tiab])",
+        "Brain-computer interface": "(\"brain-computer interface\"[tiab] OR \"neural prosthesis\"[tiab])"
+      }
+    },
+    "pipeline": {
+      "In silico": "(\"in silico\"[tiab] OR \"computational model\"[tiab] OR \"molecular docking\"[tiab] OR \"molecular dynamics simulation\"[tiab] OR \"computational modeling\"[tiab])",
+      "In vitro": "(\"in vitro\"[tiab] OR \"cell culture\"[tiab] OR \"cell line\"[tiab] OR \"organoid\"[tiab] OR \"primary neurons\"[tiab])",
+      "Animal models": "(\"in vivo\"[tiab] OR \"mouse\"[tiab] OR \"mice\"[tiab] OR \"rat\"[tiab] OR \"zebrafish\"[tiab] OR \"Drosophila\"[tiab] OR \"animal model\"[tiab] OR \"non-human primate\"[tiab])",
+      "Clinical trials": "(\"clinical trial\"[Publication Type] OR \"randomized controlled trial\"[Publication Type] OR \"randomised controlled trial\"[tiab] OR \"phase II\"[tiab] OR \"phase III\"[tiab])"
+    },
+    "countries": {
+      "United States": "(\"United States\"[ad] OR \"USA\"[ad])",
+      "China": "(\"China\"[ad] OR \"P.R. China\"[ad])",
+      "United Kingdom": "(\"United Kingdom\"[ad] OR \"England\"[ad] OR \"Scotland\"[ad] OR \"Wales\"[ad])",
+      "Germany": "\"Germany\"[ad]",
+      "Japan": "\"Japan\"[ad]",
+      "France": "\"France\"[ad]",
+      "Canada": "\"Canada\"[ad]",
+      "Italy": "\"Italy\"[ad]",
+      "Netherlands": "(\"Netherlands\"[ad])",
+      "Switzerland": "\"Switzerland\"[ad]",
+      "Australia": "\"Australia\"[ad]",
+      "Spain": "\"Spain\"[ad]",
+      "Sweden": "\"Sweden\"[ad]",
+      "South Korea": "(\"South Korea\"[ad] OR \"Republic of Korea\"[ad])",
+      "Israel": "\"Israel\"[ad]",
+      "Belgium": "\"Belgium\"[ad]",
+      "Denmark": "\"Denmark\"[ad]",
+      "Austria": "\"Austria\"[ad]",
+      "India": "\"India\"[ad]",
+      "Singapore": "\"Singapore\"[ad]"
+    },
+    "institutions": {
+      "Harvard University": "\"Harvard\"[ad]",
+      "Stanford University": "\"Stanford\"[ad]",
+      "MIT": "(\"Massachusetts Institute of Technology\"[ad])",
+      "UC San Francisco": "(\"University of California, San Francisco\"[ad] OR \"UCSF\"[ad])",
+      "Johns Hopkins University": "\"Johns Hopkins\"[ad]",
+      "Yale University": "\"Yale University\"[ad]",
+      "Columbia University": "\"Columbia University\"[ad]",
+      "University of Pennsylvania": "(\"University of Pennsylvania\"[ad] OR \"Perelman School\"[ad])",
+      "NIH": "\"National Institutes of Health\"[ad]",
+      "Broad Institute": "\"Broad Institute\"[ad]",
+      "University of Oxford": "\"University of Oxford\"[ad]",
+      "University of Cambridge": "\"University of Cambridge\"[ad]",
+      "University College London": "(\"University College London\"[ad])",
+      "Karolinska Institute": "\"Karolinska\"[ad]",
+      "Max Planck Society": "\"Max Planck\"[ad]",
+      "ETH Zurich": "(\"ETH Zurich\"[ad] OR \"Swiss Federal Institute of Technology\"[ad])",
+      "University of Toronto": "\"University of Toronto\"[ad]",
+      "University of Tokyo": "\"University of Tokyo\"[ad]",
+      "Tsinghua University": "\"Tsinghua\"[ad]",
+      "Peking University": "\"Peking University\"[ad]"
+    }
+  },
+  "journalMeta": {
+    "Nature": {
+      "impactFactor": 50.5
+    },
+    "Science": {
+      "impactFactor": 44.7
+    },
+    "Cell": {
+      "impactFactor": 45.5
+    },
+    "Nature Neuroscience": {
+      "impactFactor": 21.2
+    },
+    "Neuron": {
+      "impactFactor": 16.2
+    },
+    "Nature Medicine": {
+      "impactFactor": 58.7
+    },
+    "Cell Reports": {
+      "impactFactor": 7.5
+    },
+    "PNAS": {
+      "impactFactor": 9.4
+    },
+    "The Lancet Neurology": {
+      "impactFactor": 46.5
+    },
+    "Brain": {
+      "impactFactor": 10.6
+    },
+    "Journal of Neuroscience": {
+      "impactFactor": 4.4
+    },
+    "Nature Reviews Neuroscience": {
+      "impactFactor": 28.7
+    },
+    "eLife": {
+      "impactFactor": 6.4
+    },
+    "Nature Communications": {
+      "impactFactor": 15.7
+    },
+    "Molecular Psychiatry": {
+      "impactFactor": 9.6
+    }
   },
   "totals": {
     "Nature": {
@@ -801,7 +964,7 @@
         "Journal of Neuroscience": 2,
         "Nature Reviews Neuroscience": 1,
         "eLife": 181,
-        "Nature Communications": 984,
+        "Nature Communications": 986,
         "Molecular Psychiatry": 11
       }
     },
@@ -1284,7 +1447,7 @@
         "2019": 212,
         "2020": 367,
         "2021": 681,
-        "2022": 628,
+        "2022": 630,
         "2023": 496,
         "2024": 442
       }
@@ -1362,53 +1525,6 @@
         "2023": 5,
         "2024": 6
       }
-    }
-  },
-  "journalMeta": {
-    "Nature": {
-      "impactFactor": 50.5
-    },
-    "Science": {
-      "impactFactor": 44.7
-    },
-    "Cell": {
-      "impactFactor": 45.5
-    },
-    "Nature Neuroscience": {
-      "impactFactor": 21.2
-    },
-    "Neuron": {
-      "impactFactor": 16.2
-    },
-    "Nature Medicine": {
-      "impactFactor": 58.7
-    },
-    "Cell Reports": {
-      "impactFactor": 7.5
-    },
-    "PNAS": {
-      "impactFactor": 9.4
-    },
-    "The Lancet Neurology": {
-      "impactFactor": 46.5
-    },
-    "Brain": {
-      "impactFactor": 10.6
-    },
-    "Journal of Neuroscience": {
-      "impactFactor": 4.4
-    },
-    "Nature Reviews Neuroscience": {
-      "impactFactor": 28.7
-    },
-    "eLife": {
-      "impactFactor": 6.4
-    },
-    "Nature Communications": {
-      "impactFactor": 15.7
-    },
-    "Molecular Psychiatry": {
-      "impactFactor": 9.6
     }
   },
   "geography": {
@@ -2181,7 +2297,7 @@
         "Molecular Psychiatry": 1062
       },
       "Clinical trials": {
-        "Nature": 86,
+        "Nature": 83,
         "Science": 24,
         "Cell": 31,
         "Nature Neuroscience": 3,
@@ -2194,7 +2310,7 @@
         "Journal of Neuroscience": 92,
         "Nature Reviews Neuroscience": 0,
         "eLife": 57,
-        "Nature Communications": 482,
+        "Nature Communications": 481,
         "Molecular Psychiatry": 82
       }
     },
@@ -2245,124 +2361,8 @@
         "2021": 260,
         "2022": 237,
         "2023": 281,
-        "2024": 408
+        "2024": 404
       }
-    }
-  },
-  "queries": {
-    "journals": {
-      "Nature": "Nature[Journal]",
-      "Science": "Science[Journal]",
-      "Cell": "Cell[Journal]",
-      "Nature Neuroscience": "Nature neuroscience[Journal]",
-      "Neuron": "Neuron[Journal]",
-      "Nature Medicine": "Nature medicine[Journal]",
-      "Cell Reports": "Cell reports[Journal]",
-      "PNAS": "pnas[Journal]",
-      "The Lancet Neurology": "The Lancet. Neurology[Journal]",
-      "Brain": "Brain[Journal]",
-      "Journal of Neuroscience": "The Journal of neuroscience[Journal]",
-      "Nature Reviews Neuroscience": "Nature reviews. Neuroscience[Journal]",
-      "eLife": "eLife[Journal]",
-      "Nature Communications": "Nature communications[Journal]",
-      "Molecular Psychiatry": "Molecular psychiatry[Journal]"
-    },
-    "terms": {
-      "keywords": {
-        "Optogenetics": "(\"optogenetics\"[tiab] OR \"optogenetic\"[tiab])",
-        "Single-cell sequencing": "(\"single-cell RNA\"[tiab] OR \"scRNA-seq\"[tiab] OR \"single cell sequencing\"[tiab])",
-        "Connectomics": "(\"connectome\"[tiab] OR \"connectomics\"[tiab])",
-        "Synaptic plasticity": "\"synaptic plasticity\"[tiab]",
-        "Neuroinflammation": "(\"neuroinflammation\"[tiab] OR \"neuroinflammatory\"[tiab])",
-        "CRISPR": "\"CRISPR\"[tiab]",
-        "Organoids": "(\"organoid\"[tiab] OR \"organoids\"[tiab])",
-        "Machine learning": "(\"machine learning\"[tiab] OR \"deep learning\"[tiab])",
-        "Functional MRI": "(\"fMRI\"[tiab] OR \"functional MRI\"[tiab] OR \"functional magnetic resonance\"[tiab])",
-        "Gut-brain axis": "(\"gut-brain\"[tiab] OR \"gut microbiome\"[tiab])",
-        "Biomarkers": "(\"biomarker\"[tiab] OR \"biomarkers\"[tiab])",
-        "Neural circuits": "(\"neural circuit\"[tiab] OR \"neural circuits\"[tiab])"
-      },
-      "diseases": {
-        "Alzheimer's disease": "\"Alzheimer\"[tiab]",
-        "Parkinson's disease": "\"Parkinson\"[tiab]",
-        "Epilepsy": "(\"epilepsy\"[tiab] OR \"seizure\"[tiab])",
-        "Multiple sclerosis": "\"multiple sclerosis\"[tiab]",
-        "Depression": "(\"major depressive\"[tiab] OR \"depression\"[tiab])",
-        "Schizophrenia": "\"schizophrenia\"[tiab]",
-        "Autism": "(\"autism\"[tiab] OR \"autistic\"[tiab])",
-        "Stroke": "\"stroke\"[tiab]",
-        "Glioma / Glioblastoma": "(\"glioblastoma\"[tiab] OR \"glioma\"[tiab])",
-        "ALS": "\"amyotrophic lateral sclerosis\"[tiab]"
-      },
-      "therapeutics": {
-        "Gene therapy": "\"gene therapy\"[tiab]",
-        "Deep brain stimulation": "\"deep brain stimulation\"[tiab]",
-        "Monoclonal antibody": "(\"monoclonal antibody\"[tiab] OR \"monoclonal antibodies\"[tiab])",
-        "Psychedelics": "(\"psychedelic\"[tiab] OR \"psilocybin\"[tiab] OR \"ketamine\"[tiab])",
-        "Stem cell therapy": "(\"stem cell therapy\"[tiab] OR \"stem cells\"[tiab])",
-        "Small molecule": "\"small molecule\"[tiab]",
-        "RNA therapeutics": "(\"antisense oligonucleotide\"[tiab] OR \"RNA therapeutic\"[tiab] OR \"siRNA\"[tiab])",
-        "Immunotherapy": "\"immunotherapy\"[tiab]",
-        "Vaccine": "(\"vaccine\"[tiab] OR \"vaccination\"[tiab])"
-      },
-      "topics": {
-        "Neurodegeneration": "(\"neurodegeneration\"[tiab] OR \"neurodegenerative\"[tiab])",
-        "Neurodevelopment": "(\"neurodevelopment\"[tiab] OR \"neurodevelopmental\"[tiab])",
-        "Cognition & behavior": "(\"cognition\"[tiab] OR \"behaviour\"[tiab] OR \"behavior\"[tiab] OR \"memory\"[tiab])",
-        "Sensory systems": "(\"auditory\"[tiab] OR \"visual cortex\"[tiab] OR \"sensory\"[tiab])",
-        "Molecular neuroscience": "(\"gene expression\"[tiab] OR \"transcriptomics\"[tiab])",
-        "Brain-computer interface": "(\"brain-computer interface\"[tiab] OR \"neural prosthesis\"[tiab])"
-      }
-    },
-    "pipeline": {
-      "In silico": "(\"in silico\"[tiab] OR \"computational model\"[tiab] OR \"molecular docking\"[tiab] OR \"molecular dynamics simulation\"[tiab] OR \"computational modeling\"[tiab])",
-      "In vitro": "(\"in vitro\"[tiab] OR \"cell culture\"[tiab] OR \"cell line\"[tiab] OR \"organoid\"[tiab] OR \"primary neurons\"[tiab])",
-      "Animal models": "(\"in vivo\"[tiab] OR \"mouse\"[tiab] OR \"mice\"[tiab] OR \"rat\"[tiab] OR \"zebrafish\"[tiab] OR \"Drosophila\"[tiab] OR \"animal model\"[tiab] OR \"non-human primate\"[tiab])",
-      "Clinical trials": "(\"clinical trial\"[Publication Type] OR \"randomized controlled trial\"[Publication Type] OR \"randomised controlled trial\"[tiab] OR \"phase II\"[tiab] OR \"phase III\"[tiab])"
-    },
-    "countries": {
-      "United States": "(\"United States\"[ad] OR \"USA\"[ad])",
-      "China": "(\"China\"[ad] OR \"P.R. China\"[ad])",
-      "United Kingdom": "(\"United Kingdom\"[ad] OR \"England\"[ad] OR \"Scotland\"[ad] OR \"Wales\"[ad])",
-      "Germany": "\"Germany\"[ad]",
-      "Japan": "\"Japan\"[ad]",
-      "France": "\"France\"[ad]",
-      "Canada": "\"Canada\"[ad]",
-      "Italy": "\"Italy\"[ad]",
-      "Netherlands": "(\"Netherlands\"[ad])",
-      "Switzerland": "\"Switzerland\"[ad]",
-      "Australia": "\"Australia\"[ad]",
-      "Spain": "\"Spain\"[ad]",
-      "Sweden": "\"Sweden\"[ad]",
-      "South Korea": "(\"South Korea\"[ad] OR \"Republic of Korea\"[ad])",
-      "Israel": "\"Israel\"[ad]",
-      "Belgium": "\"Belgium\"[ad]",
-      "Denmark": "\"Denmark\"[ad]",
-      "Austria": "\"Austria\"[ad]",
-      "India": "\"India\"[ad]",
-      "Singapore": "\"Singapore\"[ad]"
-    },
-    "institutions": {
-      "Harvard University": "\"Harvard\"[ad]",
-      "Stanford University": "\"Stanford\"[ad]",
-      "MIT": "(\"Massachusetts Institute of Technology\"[ad])",
-      "UC San Francisco": "(\"University of California, San Francisco\"[ad] OR \"UCSF\"[ad])",
-      "Johns Hopkins University": "\"Johns Hopkins\"[ad]",
-      "Yale University": "\"Yale University\"[ad]",
-      "Columbia University": "\"Columbia University\"[ad]",
-      "University of Pennsylvania": "(\"University of Pennsylvania\"[ad] OR \"Perelman School\"[ad])",
-      "NIH": "\"National Institutes of Health\"[ad]",
-      "Broad Institute": "\"Broad Institute\"[ad]",
-      "University of Oxford": "\"University of Oxford\"[ad]",
-      "University of Cambridge": "\"University of Cambridge\"[ad]",
-      "University College London": "(\"University College London\"[ad])",
-      "Karolinska Institute": "\"Karolinska\"[ad]",
-      "Max Planck Society": "\"Max Planck\"[ad]",
-      "ETH Zurich": "(\"ETH Zurich\"[ad] OR \"Swiss Federal Institute of Technology\"[ad])",
-      "University of Toronto": "\"University of Toronto\"[ad]",
-      "University of Tokyo": "\"University of Tokyo\"[ad]",
-      "Tsinghua University": "\"Tsinghua\"[ad]",
-      "Peking University": "\"Peking University\"[ad]"
     }
   }
 }
