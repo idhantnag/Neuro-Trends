@@ -104,6 +104,50 @@
       <p class="fine-print">Tip: click any bar to pull up the actual papers behind it in the browser below.</p>
     </section>
 
+    <!-- Assistant-powered search -->
+    <section class="card chart-card" id="assistantSection">
+      <div class="card-head with-actions">
+        <div>
+          <h2>Ask the assistant ✦</h2>
+          <p class="sub">Describe what you're looking for in plain English — the assistant turns it into a precise PubMed search over the tracked journals.</p>
+        </div>
+        <button id="assistantKeyBtn" class="seg-btn" style="border:1px solid var(--border);border-radius:10px;">⚙ API key</button>
+      </div>
+
+      <div id="assistantKeyPanel" class="key-panel" hidden>
+        <p class="fine-print" style="margin-top:0;">
+          This is a <strong>bring-your-own-key</strong> feature. Your Anthropic API key is stored only in your browser (localStorage) and sent directly to Anthropic — never to this site's servers (there are none). Get a key at
+          <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.
+        </p>
+        <div class="key-row">
+          <input id="assistantKey" type="password" placeholder="sk-ant-…" autocomplete="off" spellcheck="false" />
+          <select id="assistantModel" title="Model">
+            <option value="claude-opus-5">Opus 5 · most capable</option>
+            <option value="claude-sonnet-5">Sonnet 5 · balanced</option>
+            <option value="claude-haiku-4-5">Haiku 4.5 · fastest / cheapest</option>
+          </select>
+          <button id="assistantKeySave" class="btn-primary">Save</button>
+          <button id="assistantKeyClear" class="seg-btn" style="border:1px solid var(--border);border-radius:10px;">Clear</button>
+        </div>
+        <p class="fine-print" id="assistantKeyStatus"></p>
+      </div>
+
+      <div class="assistant-input">
+        <textarea id="assistantPrompt" rows="2"
+          placeholder="e.g. Recent clinical trials for psilocybin in depression, or single-cell Alzheimer's work from Stanford"></textarea>
+        <button id="assistantAsk" class="btn-primary">Ask</button>
+      </div>
+      <div class="chips" id="assistantExamples"></div>
+
+      <div id="assistantAnswer" class="assistant-answer" hidden></div>
+      <p id="assistantQuery" class="assistant-query" hidden></p>
+      <div id="assistantStatus" class="paper-status"></div>
+      <div id="assistantResults" class="paper-results"></div>
+      <p class="fine-print">
+        The assistant only decides the search query; every paper shown is fetched live from PubMed, so results are real and current — never model-generated. Correspondence emails follow the same per-paper rule as the browser below.
+      </p>
+    </section>
+
     <!-- Papers browser -->
     <section class="card chart-card" id="papersSection">
       <div class="card-head">

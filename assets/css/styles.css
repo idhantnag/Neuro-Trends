@@ -181,6 +181,34 @@ main { padding: 28px 0 60px; }
 
 .fine-print { margin: 14px 0 0; color: var(--muted); font-size: 0.78rem; font-style: italic; }
 
+/* Assistant */
+.key-panel { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; background: color-mix(in srgb, var(--accent) 5%, transparent); }
+.key-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0 4px; }
+.key-row input { flex: 1 1 240px; background: var(--card-solid); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; font-size: 0.9rem; }
+.key-row input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.key-row select { appearance: none; background: var(--card-solid); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; font-size: 0.88rem; cursor: pointer; }
+.assistant-input { display: flex; gap: 10px; align-items: stretch; }
+.assistant-input textarea {
+  flex: 1; resize: vertical; min-height: 46px; background: var(--card-solid); color: var(--text);
+  border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 0.95rem;
+  font-family: inherit; line-height: 1.45;
+}
+.assistant-input textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.assistant-input .btn-primary { align-self: stretch; padding: 0 22px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip {
+  background: var(--card); border: 1px solid var(--border); color: var(--muted);
+  padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 0.8rem; transition: all .15s;
+}
+.chip:hover { color: var(--text); border-color: var(--accent); }
+.assistant-answer {
+  margin: 16px 0 4px; padding: 14px 16px; border-radius: 12px; font-size: 0.95rem; line-height: 1.5;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.assistant-answer::before { content: "✦ "; color: var(--accent); font-weight: 700; }
+.assistant-query { margin: 4px 0 0; font-size: 0.78rem; color: var(--muted); font-family: ui-monospace, "SF Mono", Menlo, monospace; word-break: break-word; }
+
 /* Papers browser */
 .paper-filters { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
 .paper-filters .control select {

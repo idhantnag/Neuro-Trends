@@ -35,6 +35,12 @@ so it hosts for free on **GitHub Pages**.
 - **Drug-discovery pipeline stage** — every paper classified along the discovery
   path (**in silico → in vitro → animal models → clinical trials**), as a per-journal
   distribution plus a field-wide trend over time.
+- **Ask the assistant** — type a request in plain English ("recent psilocybin depression
+  trials", "single-cell Alzheimer's work from Stanford") and Claude turns it into a precise
+  PubMed query that runs through the live browser below. **Bring-your-own Anthropic API key**
+  (stored only in your browser, sent directly to Anthropic); pick Opus 5 / Sonnet 5 / Haiku 4.5.
+  The model only *composes the query* — every paper shown is fetched live from PubMed, never
+  model-generated.
 - **Browse the papers** — a live PubMed search that reflects your current filters
   (journal + topic/term + pipeline stage + country + institution). Each result links to PubMed/DOI and lists
   the **senior/corresponding author (lab PI)** with their affiliation and, where the
@@ -110,6 +116,11 @@ Add an `NCBI_API_KEY` repository secret to speed it up.
   which matches *any* author on the paper — so a result can appear under an institution
   via a co-author while the displayed senior author sits elsewhere. Each card shows the
   senior author's affiliation so this stays transparent.
+- The **assistant** is a bring-your-own-key feature: the site is fully static, so there is no
+  server to hold a key. Your Anthropic key lives in `localStorage` and is sent directly to
+  `api.anthropic.com` (with the `anthropic-dangerous-direct-browser-access` header). The model
+  returns only a structured PubMed query; it never fabricates papers. Costs are billed to your
+  own Anthropic account per query — Haiku 4.5 is the cheapest option in the model picker.
 - **Correspondence emails** are shown per paper, exactly as the authors published them
   on that article, for the purpose they were published (scholarly contact about the
   work). The tracker surfaces them one paper at a time and deliberately does **not**

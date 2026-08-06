@@ -14,3 +14,6 @@ data/fetch.log
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Office temp lock files
+~$*

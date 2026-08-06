@@ -525,9 +525,30 @@
     paperDebounce = setTimeout(runPaperSearch, 250);
   }
 
+  // Shared PubMed fetch → render pipeline used by both the browser and the assistant.
+  async function executeSearch(query, sort, statusEl, resultsEl, signal) {
+    statusEl.innerHTML = `<span class="spinner sm"></span> Searching PubMed…`;
+    resultsEl.innerHTML = "";
+    const s = sort === "relevance" ? "relevance" : "date";
+    const esUrl = `${EUTILS}/esearch.fcgi?db=pubmed&retmode=json&retmax=20&sort=${s}`
+      + `&term=${encodeURIComponent(query)}&tool=neuro-lit-trends&email=anonymous@example.com`;
+    const es = await fetch(esUrl, { signal }).then((r) => r.json());
+    const ids = (es.esearchresult && es.esearchresult.idlist) || [];
+    const total = es.esearchresult ? Number(es.esearchresult.count) : 0;
+    if (!ids.length) {
+      statusEl.textContent = "No papers matched.";
+      return 0;
+    }
+    const efUrl = `${EUTILS}/efetch.fcgi?db=pubmed&retmode=xml&id=${ids.join(",")}`
+      + `&tool=neuro-lit-trends&email=anonymous@example.com`;
+    const xml = await fetch(efUrl, { signal }).then((r) => r.text());
+    const papers = parseArticles(xml);
+    statusEl.innerHTML = `<strong>${fmt(total)}</strong> papers match — showing the ${papers.length} most ${s === "date" ? "recent" : "relevant"}.`;
+    renderPaperCards(papers, resultsEl);
+    return total;
+  }
+
   async function runPaperSearch() {
-    const status = $("#paperStatus");
-    const results = $("#paperResults");
     const jlabel = state.journal === ALL ? "all 15 journals" : state.journal;
     const termTxt = $("#paperTerm").selectedOptions[0].textContent;
     const stageTxt = $("#paperStage").value ? ` · ${$("#paperStage").value}` : "";
@@ -537,31 +558,12 @@
 
     if (paperAbort) paperAbort.abort();
     paperAbort = new AbortController();
-    const signal = paperAbort.signal;
-
-    status.innerHTML = `<span class="spinner sm"></span> Searching PubMed…`;
-    results.innerHTML = "";
     try {
-      const query = composePaperQuery();
-      const sort = $("#paperSort").value === "relevance" ? "relevance" : "date";
-      const esUrl = `${EUTILS}/esearch.fcgi?db=pubmed&retmode=json&retmax=20&sort=${sort}`
-        + `&term=${encodeURIComponent(query)}&tool=neuro-lit-trends&email=anonymous@example.com`;
-      const es = await fetch(esUrl, { signal }).then((r) => r.json());
-      const ids = (es.esearchresult && es.esearchresult.idlist) || [];
-      const total = es.esearchresult ? Number(es.esearchresult.count) : 0;
-      if (!ids.length) {
-        status.textContent = "No papers matched these filters.";
-        return;
-      }
-      const efUrl = `${EUTILS}/efetch.fcgi?db=pubmed&retmode=xml&id=${ids.join(",")}`
-        + `&tool=neuro-lit-trends&email=anonymous@example.com`;
-      const xml = await fetch(efUrl, { signal }).then((r) => r.text());
-      const papers = parseArticles(xml);
-      status.innerHTML = `<strong>${fmt(total)}</strong> papers match — showing the ${papers.length} most ${sort === "date" ? "recent" : "relevant"}.`;
-      renderPaperCards(papers);
+      await executeSearch(composePaperQuery(), $("#paperSort").value,
+        $("#paperStatus"), $("#paperResults"), paperAbort.signal);
     } catch (err) {
       if (err.name === "AbortError") return;
-      status.innerHTML = `Couldn't reach PubMed (${err.message}). Please retry in a moment.`;
+      $("#paperStatus").innerHTML = `Couldn't reach PubMed (${err.message}). Please retry in a moment.`;
     }
   }
 
@@ -604,8 +606,8 @@
     return out;
   }
 
-  function renderPaperCards(papers) {
-    const results = $("#paperResults");
+  function renderPaperCards(papers, resultsEl) {
+    const results = resultsEl || $("#paperResults");
     results.innerHTML = papers.map((p) => {
       const url = `https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/`;
       const date = [p.month, p.year].filter(Boolean).join(" ");
@@ -670,6 +672,178 @@
     $("#paperSearch").addEventListener("click", runPaperSearch);
   }
 
+  // ---- assistant-powered search (bring-your-own Anthropic key) -------------
+  const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
+  const KEY_STORE = "neurotrends-anthropic-key";
+  const MODEL_STORE = "neurotrends-model";
+  let assistantAbort = null;
+
+  const getKey = () => localStorage.getItem(KEY_STORE) || "";
+  const getModel = () => localStorage.getItem(MODEL_STORE) || "claude-opus-5";
+
+  function assistantSystemPrompt() {
+    const d = state.data;
+    const cats = Object.entries(d.categories)
+      .map(([c, terms]) => `- ${d.categoryLabels[c]}: ${terms.join(", ")}`).join("\n");
+    return [
+      "You translate a user's natural-language request into a PubMed search over a fixed set of neuroscience journals.",
+      "Return ONLY a JSON object matching the provided schema. Do not add prose outside the JSON.",
+      "",
+      "Compose `pubmedQuery` as a PubMed Title/Abstract boolean expression using [tiab] tags, e.g.",
+      '("psilocybin"[tiab] OR "psychedelic"[tiab]) AND "depression"[tiab]. Use OR for synonyms, AND to combine concepts.',
+      "Do NOT put journal names, dates, or author affiliations in pubmedQuery — those are separate fields.",
+      "If the request implies no specific topic, set pubmedQuery to an empty string.",
+      "",
+      "Set `journal`, `country`, `institution`, and `stage` ONLY to an exact value from the lists below, or \"\" if not specified.",
+      "`sort`: \"date\" for recent/latest requests, otherwise \"relevance\".",
+      "`answer`: one or two sentences describing what you searched for.",
+      "",
+      `Journals: ${d.journals.join(" | ")}`,
+      `Countries: ${d.geography.countries.join(" | ")}`,
+      `Institutions: ${d.institutions.map((i) => i.name).join(" | ")}`,
+      `Pipeline stages: ${d.pipeline.stages.join(" | ")}`,
+      "",
+      "Available themes (for reference — you may also use other Title/Abstract terms):",
+      cats,
+    ].join("\n");
+  }
+
+  const ASSISTANT_SCHEMA = {
+    type: "object",
+    properties: {
+      answer: { type: "string" },
+      pubmedQuery: { type: "string" },
+      journal: { type: "string" },
+      country: { type: "string" },
+      institution: { type: "string" },
+      stage: { type: "string" },
+      sort: { type: "string", enum: ["date", "relevance"] },
+    },
+    required: ["answer", "pubmedQuery", "journal", "country", "institution", "stage", "sort"],
+    additionalProperties: false,
+  };
+
+  // Build a PubMed query from the assistant's structured plan, validating
+  // journal/country/institution/stage against the known query fragments.
+  function composeAssistantQuery(plan) {
+    const { data } = state;
+    const parts = [];
+    const jq = data.queries.journals[plan.journal];
+    parts.push(jq || "(" + Object.values(data.queries.journals).join(" OR ") + ")");
+    if (plan.pubmedQuery && plan.pubmedQuery.trim()) parts.push("(" + plan.pubmedQuery.trim() + ")");
+    if (plan.stage && data.queries.pipeline[plan.stage]) parts.push(data.queries.pipeline[plan.stage]);
+    if (plan.country && data.queries.countries[plan.country]) parts.push(data.queries.countries[plan.country]);
+    if (plan.institution && data.queries.institutions[plan.institution]) parts.push(data.queries.institutions[plan.institution]);
+    const y0 = data.years[0], y1 = data.years[data.years.length - 1];
+    parts.push(`("${y0}"[pdat] : "${y1}"[pdat])`);
+    return parts.join(" AND ");
+  }
+
+  function toggleKeyPanel(show) {
+    const panel = $("#assistantKeyPanel");
+    panel.hidden = show === undefined ? !panel.hidden : !show;
+  }
+
+  async function askAssistant() {
+    const status = $("#assistantStatus");
+    const answerEl = $("#assistantAnswer");
+    const queryEl = $("#assistantQuery");
+    const prompt = $("#assistantPrompt").value.trim();
+    if (!prompt) return;
+    if (!getKey()) {
+      toggleKeyPanel(true);
+      $("#assistantKeyStatus").textContent = "Add your Anthropic API key to use the assistant.";
+      return;
+    }
+    answerEl.hidden = true; queryEl.hidden = true; $("#assistantResults").innerHTML = "";
+    status.innerHTML = `<span class="spinner sm"></span> Thinking…`;
+
+    if (assistantAbort) assistantAbort.abort();
+    assistantAbort = new AbortController();
+    const signal = assistantAbort.signal;
+
+    try {
+      const res = await fetch(ANTHROPIC_URL, {
+        method: "POST", signal,
+        headers: {
+          "content-type": "application/json",
+          "x-api-key": getKey(),
+          "anthropic-version": "2023-06-01",
+          "anthropic-dangerous-direct-browser-access": "true",
+        },
+        body: JSON.stringify({
+          model: getModel(),
+          max_tokens: 1024,
+          system: assistantSystemPrompt(),
+          messages: [{ role: "user", content: prompt }],
+          output_config: { format: { type: "json_schema", schema: ASSISTANT_SCHEMA } },
+        }),
+      });
+      if (!res.ok) {
+        const detail = await res.json().catch(() => ({}));
+        const msg = (detail.error && detail.error.message) || `HTTP ${res.status}`;
+        status.innerHTML = res.status === 401
+          ? "Your API key was rejected. Check it under ⚙ API key."
+          : `Assistant error: ${msg}`;
+        return;
+      }
+      const data = await res.json();
+      const textBlock = (data.content || []).find((b) => b.type === "text");
+      const plan = JSON.parse(textBlock.text);
+
+      answerEl.textContent = plan.answer || "Here's what I found:";
+      answerEl.hidden = false;
+      const query = composeAssistantQuery(plan);
+      queryEl.textContent = "PubMed query: " + query;
+      queryEl.hidden = false;
+      // reflect the chosen journal in the global filter for consistency
+      if (plan.journal && state.data.journals.includes(plan.journal)) {
+        state.journal = plan.journal; $("#journalSelect").value = plan.journal; renderAll();
+      }
+      await executeSearch(query, plan.sort, status, $("#assistantResults"), signal);
+    } catch (err) {
+      if (err.name === "AbortError") return;
+      status.innerHTML = `Something went wrong (${err.message}). Please try again.`;
+    }
+  }
+
+  function buildAssistant() {
+    const modelSel = $("#assistantModel");
+    modelSel.value = getModel();
+    $("#assistantKey").value = getKey();
+    $("#assistantKeyStatus").textContent = getKey() ? "Key saved in this browser." : "No key saved yet.";
+
+    $("#assistantKeyBtn").addEventListener("click", () => toggleKeyPanel());
+    $("#assistantKeySave").addEventListener("click", () => {
+      const k = $("#assistantKey").value.trim();
+      if (k) localStorage.setItem(KEY_STORE, k); else localStorage.removeItem(KEY_STORE);
+      localStorage.setItem(MODEL_STORE, modelSel.value);
+      $("#assistantKeyStatus").textContent = k ? "Saved. Your key stays in this browser." : "Key cleared.";
+      toggleKeyPanel(false);
+    });
+    $("#assistantKeyClear").addEventListener("click", () => {
+      localStorage.removeItem(KEY_STORE); $("#assistantKey").value = "";
+      $("#assistantKeyStatus").textContent = "Key cleared.";
+    });
+    modelSel.addEventListener("change", () => localStorage.setItem(MODEL_STORE, modelSel.value));
+
+    $("#assistantAsk").addEventListener("click", askAssistant);
+    $("#assistantPrompt").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); askAssistant(); }
+    });
+
+    const examples = [
+      "Recent clinical trials for psilocybin in depression",
+      "Single-cell Alzheimer's research from Stanford",
+      "Optogenetics circuit papers in Neuron",
+      "Gene therapy for Parkinson's from the last decade",
+    ];
+    $("#assistantExamples").innerHTML = examples.map((e) => `<button class="chip">${e}</button>`).join("");
+    $("#assistantExamples").querySelectorAll(".chip").forEach((c) => {
+      c.addEventListener("click", () => { $("#assistantPrompt").value = c.textContent; askAssistant(); });
+    });
+  }
+
   function segGroup(sel, attr, onChange) {
     const group = $(sel);
     if (!group) return;
@@ -709,6 +883,7 @@
         document.getElementById("app").setAttribute("aria-busy", "false");
         buildControls();
         buildPaperControls();
+        buildAssistant();
         renderAll();
         runPaperSearch();
       })
