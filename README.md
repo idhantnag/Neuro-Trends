@@ -1,6 +1,6 @@
 # NeuroTrends
 
-Link to Site: https://idhantnag.github.io/Neuro-Trends/
+Link to Site: https: https://idhantnag.github.io/Neuro-Trends/
 
 **A static dashboard that tracks publishing trends in neuroscience** across the
 15 most reputable biology and neuroscience journals — keywords, methods,
