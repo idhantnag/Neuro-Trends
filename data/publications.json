@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-08-01T11:25:24+00:00",
+    "generated": "2026-09-01T06:24:58+00:00",
     "source": "PubMed / NCBI E-utilities",
     "yearStart": 2015,
     "yearEnd": 2024,
@@ -262,7 +262,7 @@
       "2020": 3046,
       "2021": 3080,
       "2022": 3702,
-      "2023": 4019,
+      "2023": 4012,
       "2024": 4220
     },
     "Science": {
@@ -273,7 +273,7 @@
       "2019": 1963,
       "2020": 2014,
       "2021": 1996,
-      "2022": 1851,
+      "2022": 1850,
       "2023": 1768,
       "2024": 1857
     },
@@ -399,7 +399,7 @@
     },
     "eLife": {
       "2015": 991,
-      "2016": 1231,
+      "2016": 1232,
       "2017": 1464,
       "2018": 1404,
       "2019": 1649,
@@ -951,7 +951,7 @@
         "Molecular Psychiatry": 3
       },
       "Vaccine": {
-        "Nature": 461,
+        "Nature": 462,
         "Science": 299,
         "Cell": 194,
         "Nature Neuroscience": 1,
@@ -1016,7 +1016,7 @@
         "Brain": 617,
         "Journal of Neuroscience": 2912,
         "Nature Reviews Neuroscience": 210,
-        "eLife": 2273,
+        "eLife": 2274,
         "Nature Communications": 4710,
         "Molecular Psychiatry": 948
       },
@@ -1033,7 +1033,7 @@
         "Brain": 247,
         "Journal of Neuroscience": 2231,
         "Nature Reviews Neuroscience": 73,
-        "eLife": 1246,
+        "eLife": 1247,
         "Nature Communications": 1130,
         "Molecular Psychiatry": 95
       },
@@ -1448,7 +1448,7 @@
         "2020": 367,
         "2021": 681,
         "2022": 630,
-        "2023": 496,
+        "2023": 497,
         "2024": 442
       }
     },
@@ -1479,7 +1479,7 @@
       },
       "Cognition & behavior": {
         "2015": 1753,
-        "2016": 1948,
+        "2016": 1949,
         "2017": 2054,
         "2018": 2146,
         "2019": 2130,
@@ -1491,7 +1491,7 @@
       },
       "Sensory systems": {
         "2015": 887,
-        "2016": 811,
+        "2016": 812,
         "2017": 868,
         "2018": 854,
         "2019": 917,
@@ -1586,7 +1586,7 @@
         "Brain": 1658,
         "Journal of Neuroscience": 8,
         "Nature Reviews Neuroscience": 384,
-        "eLife": 9386,
+        "eLife": 9387,
         "Nature Communications": 30316,
         "Molecular Psychiatry": 2144
       },
@@ -1620,7 +1620,7 @@
         "Brain": 108,
         "Journal of Neuroscience": 1086,
         "Nature Reviews Neuroscience": 11,
-        "eLife": 2776,
+        "eLife": 2777,
         "Nature Communications": 1682,
         "Molecular Psychiatry": 160
       },
@@ -1920,7 +1920,7 @@
       "name": "Harvard University",
       "country": "United States",
       "region": "North America",
-      "total": 13974,
+      "total": 13975,
       "impactFactor": 23.3,
       "fields": {
         "Neurodegeneration": 709,
@@ -2292,7 +2292,7 @@
         "Brain": 757,
         "Journal of Neuroscience": 4321,
         "Nature Reviews Neuroscience": 49,
-        "eLife": 7345,
+        "eLife": 7346,
         "Nature Communications": 11746,
         "Molecular Psychiatry": 1062
       },
@@ -2341,7 +2341,7 @@
       },
       "Animal models": {
         "2015": 4316,
-        "2016": 4458,
+        "2016": 4459,
         "2017": 4736,
         "2018": 4695,
         "2019": 4817,
