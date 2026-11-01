@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated": "2026-10-01T12:24:13+00:00",
+    "generated": "2026-11-01T12:39:22+00:00",
     "source": "PubMed / NCBI E-utilities",
     "yearStart": 2015,
     "yearEnd": 2024,
     "note": "Counts are PubMed Title/Abstract or affiliation matches per journal per year. A paper may match several terms/countries/stages. Impact factors are approximate JCR estimates for ranking only.",
-    "requests": 1895
+    "requests": 1896
   },
   "journals": [
     "Nature",
@@ -263,7 +263,7 @@
       "2021": 3080,
       "2022": 3702,
       "2023": 4012,
-      "2024": 4219
+      "2024": 4217
     },
     "Science": {
       "2015": 1987,
@@ -2299,7 +2299,7 @@
       "Clinical trials": {
         "Nature": 83,
         "Science": 24,
-        "Cell": 31,
+        "Cell": 30,
         "Nature Neuroscience": 3,
         "Neuron": 5,
         "Nature Medicine": 402,
@@ -2307,7 +2307,7 @@
         "PNAS": 242,
         "The Lancet Neurology": 231,
         "Brain": 105,
-        "Journal of Neuroscience": 92,
+        "Journal of Neuroscience": 91,
         "Nature Reviews Neuroscience": 0,
         "eLife": 57,
         "Nature Communications": 481,
@@ -2352,8 +2352,8 @@
         "2024": 5542
       },
       "Clinical trials": {
-        "2015": 146,
-        "2016": 109,
+        "2015": 145,
+        "2016": 108,
         "2017": 130,
         "2018": 164,
         "2019": 156,
