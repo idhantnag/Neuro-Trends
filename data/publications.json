@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated": "2026-11-01T12:39:22+00:00",
+    "generated": "2026-12-02T00:58:17+00:00",
     "source": "PubMed / NCBI E-utilities",
     "yearStart": 2015,
     "yearEnd": 2024,
     "note": "Counts are PubMed Title/Abstract or affiliation matches per journal per year. A paper may match several terms/countries/stages. Impact factors are approximate JCR estimates for ranking only.",
-    "requests": 1896
+    "requests": 1895
   },
   "journals": [
     "Nature",
@@ -262,7 +262,7 @@
       "2020": 3046,
       "2021": 3080,
       "2022": 3702,
-      "2023": 4012,
+      "2023": 4013,
       "2024": 4217
     },
     "Science": {
@@ -556,7 +556,7 @@
         "Molecular Psychiatry": 50
       },
       "Machine learning": {
-        "Nature": 582,
+        "Nature": 583,
         "Science": 139,
         "Cell": 82,
         "Nature Neuroscience": 27,
@@ -607,7 +607,7 @@
         "Molecular Psychiatry": 37
       },
       "Biomarkers": {
-        "Nature": 93,
+        "Nature": 94,
         "Science": 37,
         "Cell": 81,
         "Nature Neuroscience": 19,
@@ -720,7 +720,7 @@
         "Cell Reports": 132,
         "PNAS": 262,
         "The Lancet Neurology": 31,
-        "Brain": 100,
+        "Brain": 101,
         "Journal of Neuroscience": 319,
         "Nature Reviews Neuroscience": 22,
         "eLife": 156,
@@ -875,7 +875,7 @@
         "Cell Reports": 18,
         "PNAS": 25,
         "The Lancet Neurology": 0,
-        "Brain": 7,
+        "Brain": 8,
         "Journal of Neuroscience": 28,
         "Nature Reviews Neuroscience": 6,
         "eLife": 15,
@@ -1168,7 +1168,7 @@
         "2020": 410,
         "2021": 537,
         "2022": 615,
-        "2023": 841,
+        "2023": 842,
         "2024": 1014
       },
       "Functional MRI": {
@@ -1204,7 +1204,7 @@
         "2020": 375,
         "2021": 423,
         "2022": 441,
-        "2023": 491,
+        "2023": 492,
         "2024": 595
       },
       "Neural circuits": {
@@ -1272,7 +1272,7 @@
       "Depression": {
         "2015": 226,
         "2016": 246,
-        "2017": 239,
+        "2017": 240,
         "2018": 268,
         "2019": 231,
         "2020": 307,
@@ -1382,7 +1382,7 @@
       "Psychedelics": {
         "2015": 14,
         "2016": 20,
-        "2017": 26,
+        "2017": 27,
         "2018": 28,
         "2019": 19,
         "2020": 40,
@@ -1574,7 +1574,7 @@
     },
     "byCountryJournal": {
       "United States": {
-        "Nature": 8652,
+        "Nature": 8653,
         "Science": 8698,
         "Cell": 3886,
         "Nature Neuroscience": 1716,
@@ -1812,7 +1812,7 @@
         "Molecular Psychiatry": 95
       },
       "Israel": {
-        "Nature": 516,
+        "Nature": 517,
         "Science": 368,
         "Cell": 256,
         "Nature Neuroscience": 108,
@@ -1952,7 +1952,7 @@
       "name": "Stanford University",
       "country": "United States",
       "region": "North America",
-      "total": 7418,
+      "total": 7419,
       "impactFactor": 23.2,
       "fields": {
         "Neurodegeneration": 269,
@@ -2289,7 +2289,7 @@
         "Cell Reports": 6194,
         "PNAS": 7683,
         "The Lancet Neurology": 32,
-        "Brain": 757,
+        "Brain": 758,
         "Journal of Neuroscience": 4321,
         "Nature Reviews Neuroscience": 49,
         "eLife": 7346,
@@ -2310,7 +2310,7 @@
         "Journal of Neuroscience": 91,
         "Nature Reviews Neuroscience": 0,
         "eLife": 57,
-        "Nature Communications": 481,
+        "Nature Communications": 480,
         "Molecular Psychiatry": 82
       }
     },
@@ -2342,7 +2342,7 @@
       "Animal models": {
         "2015": 4316,
         "2016": 4459,
-        "2017": 4736,
+        "2017": 4737,
         "2018": 4695,
         "2019": 4817,
         "2020": 5049,
@@ -2353,7 +2353,7 @@
       },
       "Clinical trials": {
         "2015": 145,
-        "2016": 108,
+        "2016": 107,
         "2017": 130,
         "2018": 164,
         "2019": 156,
